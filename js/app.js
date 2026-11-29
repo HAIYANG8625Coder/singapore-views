@@ -3,26 +3,49 @@
   const PHOTOS = window.PHOTOS || {};
   const CATS = window.CATEGORIES || {};
 
+  const N = SPOTS.length;
   const T = {
     zh: {
-      title: "新加坡看点", subtitle: "20 个值得去的地方，照片、介绍、地图和导航都在这里。",
+      title: "新加坡看点", subtitle: `${N} 个值得去的地方，照片、介绍、地图和导航都在这里。`,
       list: "列表", map: "地图", credits: "图片来源与授权",
       footNote: "介绍和小贴士为本站原创；营业时间和票价以官方为准。",
       creditsNote: "所有照片来自 Wikimedia Commons，按各自的自由授权使用。",
       free: { yes: "免费", partly: "部分收费", no: "收费" },
       hours: (h) => `建议 ${h} 小时`, tip: "小贴士",
       nav: "导航", xhs: "小红书", google: "Google",
-      photo: "照片", by: "作者", details: "查看详情", empty: "这个分类暂时没有地点。"
+      photo: "照片", by: "作者", details: "查看详情", empty: "这个分类暂时没有地点。",
+      diff: { easy: "轻松", moderate: "适中", hard: "较难" },
+      trail: "步道信息", dist: "距离", level: "难度", start: "出发",
+      hikeTitle: "在新加坡徒步之前",
+      hikeIntro: "新加坡不大，但留着不少原始雨林、红树林和海岸步道，大多坐地铁就能到，而且都免费。",
+      hikeTips: [
+        "☀️ 早上 7–9 点出发，避开中午的高温和下午的雷阵雨。",
+        "💧 每小时大约喝 0.5–1 升水，带防晒、帽子和驱蚊液。",
+        "⚡ 打雷就离开空旷的地方和山顶，别在大树下躲雨。",
+        "🐒 不要给猴子喂食，食物和塑料袋收进包里；遇到蛇和巨蜥保持距离。",
+        "🗺 出发前在 NParks 官网查看步道是否临时关闭，留在标记好的路线上。"
+      ]
     },
     en: {
-      title: "Singapore Views", subtitle: "20 places worth your time, with photos, tips, maps and directions.",
+      title: "Singapore Views", subtitle: `${N} places worth your time, with photos, tips, maps and directions.`,
       list: "List", map: "Map", credits: "Photo credits",
       footNote: "Intros and tips are written for this site. Check official sites for hours and prices.",
       creditsNote: "All photos come from Wikimedia Commons and are used under their free licences.",
       free: { yes: "Free", partly: "Partly paid", no: "Paid" },
       hours: (h) => `About ${h} h`, tip: "Tip",
       nav: "Directions", xhs: "Xiaohongshu", google: "Google",
-      photo: "Photo", by: "by", details: "Details", empty: "No places in this category yet."
+      photo: "Photo", by: "by", details: "Details", empty: "No places in this category yet.",
+      diff: { easy: "Easy", moderate: "Moderate", hard: "Challenging" },
+      trail: "Trail", dist: "Distance", level: "Level", start: "Start",
+      hikeTitle: "Before you hike in Singapore",
+      hikeIntro: "Singapore is small, but it still has primary rainforest, mangroves and coastal trails. Most are a short MRT ride away, and all are free.",
+      hikeTips: [
+        "☀️ Start between 7 and 9 am to beat the midday heat and the afternoon storms.",
+        "💧 Drink about 0.5–1 litre of water an hour. Bring sunscreen, a hat and insect repellent.",
+        "⚡ If you hear thunder, leave open ground and summits, and don't shelter under tall trees.",
+        "🐒 Don't feed the monkeys and keep food and plastic bags in your pack. Give snakes and monitor lizards space.",
+        "🗺 Check the NParks website for trail closures before you go, and stay on marked paths."
+      ]
     }
   };
 
@@ -55,13 +78,21 @@
     $("#chips").innerHTML = Object.entries(CATS).map(([k, v]) =>
       `<button type="button" role="tab" class="chip${k === state.cat ? " on" : ""}" data-cat="${k}" aria-selected="${k === state.cat}">${esc(v[state.lang])}</button>`
     ).join("");
+    // Keep the selected chip visible on narrow screens, where the row scrolls sideways
+    const chips = $("#chips"), on = chips.querySelector(".on");
+    if (on) chips.scrollLeft = on.offsetLeft - chips.offsetLeft - (chips.clientWidth - on.offsetWidth) / 2;
   }
 
   const visible = () => SPOTS.filter((s) => state.cat === "all" || s.cat === state.cat);
 
   function renderList() {
     const L = state.lang, items = visible();
-    $("#listView").innerHTML = items.length ? items.map((s) => {
+    const guide = state.cat === "hiking" ? `<aside class="hike-guide">
+        <h2>🌿 ${t().hikeTitle}</h2><p>${t().hikeIntro}</p>
+        <ul>${t().hikeTips.map((x) => `<li>${x}</li>`).join("")}</ul>
+        <a href="https://www.nparks.gov.sg/gardens-parks-and-nature/park-trails" target="_blank" rel="noopener">NParks ↗</a>
+      </aside>` : "";
+    $("#listView").innerHTML = guide + (items.length ? items.map((s) => {
       const p = PHOTOS[s.id];
       const other = L === "zh" ? s.name.en : s.name.zh;
       return `<button type="button" class="card" data-id="${s.id}" aria-label="${esc(s.name[L])}">
@@ -72,10 +103,11 @@
         <div class="txt">
           <h3>${esc(s.name[L])}</h3><div class="en">${esc(other)}</div>
           <div class="meta"><span>📍 ${esc(s.area)}</span><span>⏱ ${t().hours(s.hours)}</span></div>
+          ${s.trail ? `<div class="meta trail-meta"><span>🥾 ${s.trail.km} km</span><span class="diff ${s.trail.diff}">${t().diff[s.trail.diff]}</span></div>` : ""}
           <p>${esc(s.intro[L])}</p>
         </div>
       </button>`;
-    }).join("") : `<p class="muted">${t().empty}</p>`;
+    }).join("") : `<p class="muted">${t().empty}</p>`);
   }
 
   // Map view (Leaflet + OpenStreetMap, free and needs no key)
@@ -91,7 +123,10 @@
     }
     layer.clearLayers();
     const pts = visible().map((s) => {
-      L.marker([s.lat, s.lng]).addTo(layer).bindPopup(
+      const mk = s.trail
+        ? L.circleMarker([s.lat, s.lng], { radius: 9, color: "#fff", weight: 2, fillColor: "#2f7d32", fillOpacity: 1 })
+        : L.marker([s.lat, s.lng]);
+      mk.addTo(layer).bindPopup(
         `<div class="pop"><b>${esc(s.name[state.lang])}</b>${esc(s.area)}<br><button type="button" data-id="${s.id}">${t().details}</button></div>`
       );
       return [s.lat, s.lng];
@@ -122,6 +157,11 @@
         <h2 id="sheetTitle">${esc(s.name[L])}</h2><div class="en">${esc(other)}</div>
         <div class="facts"><span>📍 ${esc(s.area)}</span><span>⏱ ${t().hours(s.hours)}</span><span>🎟 ${t().free[s.free]}</span></div>
         <p>${esc(s.intro[L])}</p>
+        ${s.trail ? `<dl class="trail-box">
+          <div><dt>${t().dist}</dt><dd>🥾 ${s.trail.km} km</dd></div>
+          <div><dt>${t().level}</dt><dd><span class="diff ${s.trail.diff}">${t().diff[s.trail.diff]}</span></dd></div>
+          <div class="wide"><dt>${t().start}</dt><dd>🚇 ${esc(s.trail.start[L])}</dd></div>
+        </dl>` : ""}
         <div class="tip"><b>💡 ${t().tip}</b>${esc(s.tips[L])}</div>
         <div class="actions">
           <a class="act" href="${k.nav}" target="_blank" rel="noopener"><i>🧭</i>${t().nav}</a>

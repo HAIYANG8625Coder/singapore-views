@@ -179,5 +179,59 @@ window.PHOTOS = {
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "path": "images/orchard-road.jpg"
+  },
+  "bukit-timah": {
+    "file": "File:A hike to the Bukit Timah Summit (2025) - img 12.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/A_hike_to_the_Bukit_Timah_Summit_%282025%29_-_img_12.jpg/1280px-A_hike_to_the_Bukit_Timah_Summit_%282025%29_-_img_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:A_hike_to_the_Bukit_Timah_Summit_(2025)_-_img_12.jpg",
+    "author": "Chainwit.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "path": "images/bukit-timah.jpg"
+  },
+  "sungei-buloh": {
+    "file": "File:Sungei Buloh Wetland Reserve sunset, Singapore - 49630331732.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Sungei_Buloh_Wetland_Reserve_sunset%2C_Singapore_-_49630331732.jpg/1280px-Sungei_Buloh_Wetland_Reserve_sunset%2C_Singapore_-_49630331732.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Sungei_Buloh_Wetland_Reserve_sunset,_Singapore_-_49630331732.jpg",
+    "author": "cattan2011",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "path": "images/sungei-buloh.jpg"
+  },
+  "labrador": {
+    "file": "File:Labrador Park 20060419.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Labrador_Park_20060419.jpg/1280px-Labrador_Park_20060419.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Labrador_Park_20060419.jpg",
+    "author": "Unknown",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "path": "images/labrador.jpg"
+  },
+  "coney-island": {
+    "file": "File:Coney Island Sign.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Coney_Island_Sign.jpg/1280px-Coney_Island_Sign.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Coney_Island_Sign.jpg",
+    "author": "Jnzl",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "path": "images/coney-island.jpg"
+  },
+  "little-guilin": {
+    "file": "File:Little Guilin Park, Singapore (3823573035).jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Little_Guilin_Park%2C_Singapore_%283823573035%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Little_Guilin_Park,_Singapore_(3823573035).jpg",
+    "author": "William Cho",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "path": "images/little-guilin.jpg"
+  },
+  "rail-corridor": {
+    "file": "File:Rail Corridor - Bukit Timah Truss Bridge 08-08-2025(1).jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Rail_Corridor_-_Bukit_Timah_Truss_Bridge_08-08-2025%281%29.jpg/1280px-Rail_Corridor_-_Bukit_Timah_Truss_Bridge_08-08-2025%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Rail_Corridor_-_Bukit_Timah_Truss_Bridge_08-08-2025(1).jpg",
+    "author": "LN9267",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "path": "images/rail-corridor.jpg"
   }
 };

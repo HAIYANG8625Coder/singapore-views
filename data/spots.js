@@ -1,6 +1,7 @@
 // Singapore spots. Intros and tips are our own words.
 // wiki: English Wikipedia page used to find a free-licence photo.
 // photoFile: optional Wikimedia Commons file to use instead of the page's main image.
+// trail: hiking spots only. km = usual walk, diff = easy | moderate | hard, start = how to get there.
 // free: "yes" | "partly" (free to enter, some parts paid) | "no"
 window.SPOTS = [
   {
@@ -95,30 +96,118 @@ window.SPOTS = [
     }
   },
   {
-    id: "macritchie", wiki: "MacRitchie_Reservoir", cat: "nature", area: "Central",
+    id: "macritchie", wiki: "MacRitchie_Reservoir", cat: "hiking", area: "Central",
     photoFile: "File:Treetop Walk in MacRitchie Nature Trail, Singapore.jpg",
     lat: 1.3448, lng: 103.8232, free: "yes", hours: 4,
-    name: { zh: "麦里芝蓄水池", en: "MacRitchie Reservoir" },
+    trail: { km: 10, diff: "moderate", start: { zh: "Caldecott 地铁站或 Venus Drive 入口", en: "Caldecott MRT or the Venus Drive entrance" } },
+    name: { zh: "麦里芝蓄水池 · 树顶吊桥", en: "MacRitchie & TreeTop Walk" },
     intro: {
-      zh: "城市中心的热带雨林步道，可以走到树顶吊桥 TreeTop Walk，常能看到猴子和巨蜥。",
-      en: "Rainforest trails in the middle of the island, leading to the TreeTop Walk suspension bridge. Look out for monkeys."
+      zh: "城市中心的热带雨林步道，土路和木栈道交替，最高点是离地 25 米的树顶吊桥 TreeTop Walk，常能看到猴子和巨蜥。",
+      en: "Rainforest trails in the middle of the island, on dirt paths and boardwalks, up to the TreeTop Walk bridge 25 m above the forest floor."
     },
     tips: {
-      zh: "全程约 10 公里，带够水；不要给猴子喂食，也别把食物拿在手上。",
-      en: "The loop is about 10 km, so bring water. Don't feed the monkeys or carry food in your hands."
+      zh: "全程约 10 公里，带够水；树顶吊桥是单向通行，周一（公共假期除外）不开放。不要给猴子喂食，也别把食物拿在手上。",
+      en: "The loop is about 10 km, so bring water. The TreeTop Walk is one-way and closed on Mondays except public holidays. Don't feed the monkeys."
     }
   },
   {
-    id: "henderson-waves", wiki: "Henderson_Waves", cat: "nature", area: "Southern Ridges",
-    lat: 1.2760, lng: 103.8155, free: "yes", hours: 2,
-    name: { zh: "亨德森波浪桥", en: "Henderson Waves" },
+    id: "henderson-waves", wiki: "Henderson_Waves", cat: "hiking", area: "Southern Ridges",
+    lat: 1.2760, lng: 103.8155, free: "yes", hours: 4,
+    trail: { km: 10, diff: "easy", start: { zh: "HarbourFront 地铁站（花柏山）→ Kent Ridge 地铁站", en: "HarbourFront MRT (Mount Faber) to Kent Ridge MRT" } },
+    name: { zh: "南部山脊 · 亨德森波浪桥", en: "Southern Ridges & Henderson Waves" },
     intro: {
-      zh: "新加坡最高的步行桥，波浪形木结构，是南部山脊步道的一段，可以俯瞰树林和港口。",
-      en: "Singapore's highest pedestrian bridge, a wave-shaped walkway on the Southern Ridges trail above the treetops."
+      zh: "把花柏山、直落布兰雅山、园艺公园和肯特岗公园连成一线的空中步道，亮点是新加坡最高的步行桥亨德森波浪桥，可以俯瞰树林和港口。",
+      en: "A 10 km ridge walk linking Mount Faber, Telok Blangah Hill, HortPark and Kent Ridge Park, crossing Henderson Waves, Singapore's highest footbridge."
     },
     tips: {
-      zh: "傍晚 7 点后桥上会亮灯；可以从花柏山一路走过来。",
-      en: "The bridge is lit up after 7 pm. Walk over from Mount Faber for the full trail."
+      zh: "大部分是铺好的路和高架步道，适合新手。下午出发，走到亨德森波浪桥刚好看日落，晚上 7 点后桥上亮灯。",
+      en: "Mostly paved paths and elevated walkways, good for beginners. Start in the afternoon to reach Henderson Waves at sunset; it lights up after 7 pm."
+    }
+  },
+  {
+    id: "bukit-timah", wiki: "Bukit_Timah_Nature_Reserve", cat: "hiking", area: "Bukit Timah",
+    lat: 1.3545, lng: 103.7764, free: "yes", hours: 2,
+    trail: { km: 3, diff: "moderate", start: { zh: "Beauty World 地铁站，步行到 Hindhede Drive 游客中心", en: "Beauty World MRT, then walk to the Hindhede Drive visitor centre" } },
+    name: { zh: "武吉知马自然保护区", en: "Bukit Timah Nature Reserve" },
+    intro: {
+      zh: "新加坡最高的山（约 164 米），保留着原始热带雨林，是东盟遗产公园。登顶的主路是铺好的陡坡，往返大约一个半小时。",
+      en: "Singapore's highest hill (about 164 m), covered in primary rainforest and an ASEAN Heritage Park. The paved summit path is short but steep."
+    },
+    tips: {
+      zh: "坡很陡，穿防滑的鞋；想走得更野可以从山顶接其他土路步道。猴子很多，零食收好。",
+      en: "The slope is steep, so wear shoes with grip. Add a dirt-trail loop from the summit for a longer hike. Keep snacks out of sight of the monkeys."
+    }
+  },
+  {
+    id: "sungei-buloh", wiki: "Sungei_Buloh_Wetland_Reserve", cat: "hiking", area: "Kranji",
+    photoFile: "File:Sungei Buloh Wetland Reserve sunset, Singapore - 49630331732.jpg",
+    lat: 1.4467, lng: 103.7300, free: "yes", hours: 3,
+    trail: { km: 4, diff: "easy", start: { zh: "Kranji 地铁站转巴士到湿地保护区", en: "Kranji MRT, then a bus to the reserve" } },
+    name: { zh: "双溪布洛湿地保护区", en: "Sungei Buloh Wetland Reserve" },
+    intro: {
+      zh: "红树林里的木栈道，能看到巨蜥、弹涂鱼、水獭，运气好还能看到河口鳄。也是候鸟南迁的中转站。",
+      en: "Boardwalks through the mangroves, with monitor lizards, mudskippers, otters and sometimes saltwater crocodiles. A stop for migratory birds."
+    },
+    tips: {
+      zh: "9 月到次年 3 月是看候鸟的季节；退潮时泥滩上动物最多。鳄鱼是野生的，别靠近水边。",
+      en: "September to March is migratory bird season, and low tide shows the most wildlife. The crocodiles are wild, so stay away from the water's edge."
+    }
+  },
+  {
+    id: "labrador", wiki: "Labrador_Nature_Reserve", cat: "hiking", area: "Pasir Panjang",
+    lat: 1.2660, lng: 103.8020, free: "yes", hours: 2,
+    trail: { km: 3, diff: "easy", start: { zh: "Labrador Park 地铁站", en: "Labrador Park MRT" } },
+    name: { zh: "拉柏多自然保护区", en: "Labrador Nature Reserve" },
+    intro: {
+      zh: "海边的小树林，藏着二战时期的炮台和地堡，旁边的 Berlayer Creek 红树林栈道可以一起走。",
+      en: "A seaside patch of forest hiding World War II gun posts and bunkers, next to the Berlayer Creek mangrove boardwalk."
+    },
+    tips: {
+      zh: "可以和南部山脊连起来走：从 Labrador 经 Alexandra 连道接到园艺公园。",
+      en: "Link it to the Southern Ridges by walking via the Alexandra connector to HortPark."
+    }
+  },
+  {
+    id: "coney-island", wiki: "Coney_Island,_Singapore", cat: "hiking", area: "Punggol",
+    lat: 1.4100, lng: 103.9210, free: "yes", hours: 2,
+    trail: { km: 2.5, diff: "easy", start: { zh: "Punggol 地铁站转巴士到 Punggol Point，从西入口进", en: "Punggol MRT, bus to Punggol Point, enter by the west bridge" } },
+    name: { zh: "科尼岛", en: "Coney Island" },
+    intro: {
+      zh: "一条平坦的林间土路贯穿全岛，两边是木麻黄林和小沙滩，很有野趣，适合散步和骑车。",
+      en: "A flat dirt trail runs the length of the island through casuarina woods to small beaches. Good for walking or cycling."
+    },
+    tips: {
+      zh: "岛上没有路灯和电，天黑前离开；从一头走到另一头再从另一座桥出去，不用走回头路。",
+      en: "There are no lights or power on the island, so leave before dark. Walk end to end and exit by the other bridge."
+    }
+  },
+  {
+    id: "rail-corridor", wiki: "Rail_Corridor", cat: "hiking", area: "Bukit Timah",
+    photoFile: "File:Rail Corridor - Bukit Timah Truss Bridge 08-08-2025(1).jpg",
+    lat: 1.3409, lng: 103.7769, free: "yes", hours: 2,
+    trail: { km: 4, diff: "easy", start: { zh: "Hillview 或 Beauty World 地铁站", en: "Hillview or Beauty World MRT" } },
+    name: { zh: "铁道走廊", en: "Rail Corridor" },
+    intro: {
+      zh: "旧马来亚铁路改成的绿色走廊，全长 24 公里。最受欢迎的一段在武吉知马老火车站和铁桥附近，平坦好走。",
+      en: "The old Malayan railway line, now a 24 km green corridor. The best-loved stretch passes the old Bukit Timah station and its steel truss bridge."
+    },
+    tips: {
+      zh: "雨后土路会很泥，穿旧鞋；可以只走火车站到铁桥这一段，来回大约 4 公里。",
+      en: "The dirt sections get muddy after rain, so wear old shoes. The station-to-bridge stretch is about 4 km there and back."
+    }
+  },
+  {
+    id: "little-guilin", wiki: "Bukit_Batok_Town_Park", cat: "hiking", area: "Bukit Batok",
+    lat: 1.3489, lng: 103.7633, free: "yes", hours: 1,
+    trail: { km: 1.5, diff: "easy", start: { zh: "Bukit Gombak 地铁站", en: "Bukit Gombak MRT" } },
+    name: { zh: "小桂林（武吉巴督公园）", en: "Little Guilin (Bukit Batok Town Park)" },
+    intro: {
+      zh: "废弃花岗岩采石场变成的湖，石壁倒映在水里，很像桂林山水。环湖一圈很短，适合顺路拍照。",
+      en: "A flooded granite quarry whose rock walls reflect in the lake, said to look like Guilin in China. A short, easy loop."
+    },
+    tips: {
+      zh: "傍晚光线最好；可以接着去旁边的武吉巴督自然公园多走一段。",
+      en: "Best in the late-afternoon light. Continue into the neighbouring Bukit Batok Nature Park for a longer walk."
     }
   },
   {
@@ -273,5 +362,6 @@ window.CATEGORIES = {
   landmark: { zh: "地标", en: "Landmarks" },
   nature:   { zh: "自然", en: "Nature" },
   culture:  { zh: "人文街区", en: "Culture" },
+  hiking:   { zh: "徒步", en: "Hiking" },
   family:   { zh: "亲子乐园", en: "Family" }
 };

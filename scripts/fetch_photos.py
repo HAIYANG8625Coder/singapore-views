@@ -72,9 +72,6 @@ def main():
 
     for sid, wiki, override in spots:
         dest = ROOT / "images" / f"{sid}.jpg"
-        if dest.exists() and sid in photos and not force:
-            print(f"ok   {sid} (already have it)")
-            continue
         if sid in photos and override and photos[sid]["file"] != override:
             pass  # photoFile changed since the last run: fetch again
         elif dest.exists() and sid in photos and not force:
