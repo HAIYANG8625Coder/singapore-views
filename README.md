@@ -2,6 +2,8 @@
 
 A responsive guide to 20 Singapore spots. It works on desktop and as an H5 page on phones (WeChat / XHS in-app browsers included). No build step: plain HTML, CSS and JS.
 
+**Live:** https://haiyang8625coder.github.io/singapore-views/ (GitHub Pages, redeploys on every push to `main`)
+
 ## Run it locally
 
 ```bash
