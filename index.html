@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3b3a">
+  <meta name="format-detection" content="telephone=no">
+  <title>新加坡看点 · Singapore Views</title>
+  <meta name="description" content="新加坡 20 个值得去的地方：照片、介绍、小贴士、地图和导航。">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <span class="brand">SG<span class="dot">·</span>Views</span>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">EN</button>
+    </div>
+    <h1 data-i18n="title">新加坡看点</h1>
+    <p class="sub" data-i18n="subtitle">20 个值得去的地方，照片、介绍、地图和导航都在这里。</p>
+  </header>
+
+  <nav class="bar" aria-label="Filters">
+    <div class="chips" id="chips" role="tablist"></div>
+    <div class="views" role="group">
+      <button type="button" class="view on" data-view="list" data-i18n="list">列表</button>
+      <button type="button" class="view" data-view="map" data-i18n="map">地图</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="listView" class="grid" aria-live="polite"></section>
+    <section id="mapView" class="mapwrap" hidden><div id="map"></div></section>
+  </main>
+
+  <footer class="foot">
+    <p data-i18n="footNote">介绍和小贴士为本站原创；营业时间和票价以官方为准。</p>
+    <button type="button" class="link" id="creditsBtn" data-i18n="credits">图片来源与授权</button>
+  </footer>
+
+  <dialog id="sheet" class="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-body" id="sheetBody"></div>
+  </dialog>
+
+  <dialog id="creditsDlg" class="sheet">
+    <div class="sheet-body">
+      <button type="button" class="close" data-close aria-label="Close">×</button>
+      <h2 data-i18n="credits">图片来源与授权</h2>
+      <p class="muted" data-i18n="creditsNote">所有照片来自 Wikimedia Commons，按各自的自由授权使用。</p>
+      <ul class="credits" id="creditsList"></ul>
+    </div>
+  </dialog>
+
+  <script src="data/spots.js"></script>
+  <script src="data/photos.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
