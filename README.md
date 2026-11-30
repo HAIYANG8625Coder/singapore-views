@@ -1,6 +1,6 @@
 # Singapore Views · 新加坡看点
 
-A responsive guide to 26 Singapore spots, including 8 hiking trails with distance, difficulty and how to get there. It works on desktop and as an H5 page on phones (WeChat / XHS in-app browsers included). No build step: plain HTML, CSS and JS.
+A responsive guide to 32 Singapore spots, including 8 hiking trails (distance, difficulty, how to get there) and 6 playgrounds. It works on desktop and as an H5 page on phones (WeChat / XHS in-app browsers included). No build step: plain HTML, CSS and JS.
 
 **Live:** https://haiyang8625coder.github.io/singapore-views/ (GitHub Pages, redeploys on every push to `main`)
 
@@ -21,6 +21,10 @@ Then open http://127.0.0.1:8642. Add `#<spot-id>` to the URL (for example `#sent
 | Spot map | Google Maps embed (free, no key) |
 | Overview map | Leaflet + OpenStreetMap |
 | Xiaohongshu / Google | Search links that open XHS or Google for that spot. We don't copy their posts or photos: they belong to their creators, and XHS forbids scraping |
+
+## Icon
+
+`icon.svg` is an original "double lions" mark drawn for this site (two stylised lion heads on Singapore red). It is not Singapore's coat of arms or the Lion Head symbol, whose use is restricted. The PNG sizes (`favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) are rendered from it.
 
 ## Add or change a spot
 

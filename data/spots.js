@@ -1,5 +1,5 @@
 // Singapore spots. Intros and tips are our own words.
-// wiki: English Wikipedia page used to find a free-licence photo.
+// wiki: English Wikipedia page used to find a free-licence photo ("none" = no free photo; the card shows a placeholder).
 // photoFile: optional Wikimedia Commons file to use instead of the page's main image.
 // trail: hiking spots only. km = usual walk, diff = easy | moderate | hard, start = how to get there.
 // free: "yes" | "partly" (free to enter, some parts paid) | "no"
@@ -354,6 +354,85 @@ window.SPOTS = [
       zh: "商场之间大多有地下通道相连，下雨天也能逛。",
       en: "Most malls are linked by underground walkways, so it works on rainy days too."
     }
+  },
+  {
+    id: "jacob-ballas", wiki: "none", cat: "playground", area: "Botanic Gardens",
+    lat: 1.3207, lng: 103.8176, free: "yes", hours: 3,
+    name: { zh: "雅格巴拉斯儿童花园", en: "Jacob Ballas Children's Garden" },
+    intro: {
+      zh: "新加坡植物园里专为小朋友做的花园，有树屋、吊桥和玩水区，在玩的时候认识植物。",
+      en: "A garden built for children inside the Botanic Gardens, with a treehouse, suspension bridges and a water play area."
+    },
+    tips: {
+      zh: "只接待 14 岁及以下的孩子和陪同的大人；离 Botanic Gardens 地铁站很近。开放时间常有调整，出发前查植物园官网。",
+      en: "Only for children aged 14 and under with their adults. It's close to Botanic Gardens MRT. Check the Gardens' website for opening hours before you go."
+    }
+  },
+  {
+    id: "gbtb-children", wiki: "none", cat: "playground", area: "Marina Bay",
+    lat: 1.2843, lng: 103.8680, free: "yes", hours: 2,
+    name: { zh: "滨海湾花园儿童乐园", en: "Children's Garden at Gardens by the Bay" },
+    intro: {
+      zh: "滨海湾花园里的免费儿童乐园，有玩水区和树屋步道，大人可以顺路看擎天树。",
+      en: "A free children's garden at Gardens by the Bay with water play and a treehouse trail, a short walk from the Supertrees."
+    },
+    tips: {
+      zh: "带泳衣、毛巾和替换衣服。玩水区有固定的维护日，去之前查滨海湾花园官网的开放时间。",
+      en: "Bring swimwear, a towel and spare clothes. The water play area has maintenance days, so check the Gardens by the Bay website first."
+    }
+  },
+  {
+    id: "admiralty-park", wiki: "Admiralty_Park", cat: "playground", area: "Woodlands",
+    lat: 1.4464, lng: 103.7807, free: "yes", hours: 3,
+    name: { zh: "海军部公园", en: "Admiralty Park" },
+    intro: {
+      zh: "北部的大公园，游乐场有二十多条滑梯，旁边还有红树林和河边步道。",
+      en: "A big park in the north whose playground has more than twenty slides, next to mangroves and a riverside trail."
+    },
+    tips: {
+      zh: "滑梯晒了太阳会很烫，早上或傍晚去；周末下午人多。",
+      en: "The slides get hot in the sun, so go in the morning or late afternoon. Weekend afternoons are busy."
+    }
+  },
+  {
+    id: "west-coast-park", wiki: "West_Coast_Park", cat: "playground", area: "West Coast",
+    photoFile: "File:Aerial panorama of West Coast Park, shot 2016.jpg",
+    lat: 1.2910, lng: 103.7670, free: "yes", hours: 3,
+    name: { zh: "西海岸公园", en: "West Coast Park" },
+    intro: {
+      zh: "海边的大公园，有一片大型冒险游乐场，攀爬网、滑索都有，适合精力旺盛的大孩子。",
+      en: "A seaside park with a large adventure playground, climbing nets and a flying fox, good for older kids with energy to burn."
+    },
+    tips: {
+      zh: "从 Clementi 地铁站转巴士或打车过去；草地很大，可以带野餐垫。",
+      en: "Take a bus or taxi from Clementi MRT. The lawns are big, so bring a picnic mat."
+    }
+  },
+  {
+    id: "east-coast-park", wiki: "East_Coast_Park", cat: "playground", area: "East Coast",
+    lat: 1.3040, lng: 103.9264, free: "yes", hours: 4,
+    name: { zh: "东海岸公园", en: "East Coast Park" },
+    intro: {
+      zh: "沿海岸线的长条公园，有沙滩、好几个游乐场和骑车道，可以租自行车一路骑。",
+      en: "A long beachfront park with sand, several playgrounds and cycling paths. Rent a bike and ride along the coast."
+    },
+    tips: {
+      zh: "傍晚海风最舒服；公园里有租车点和小贩中心，玩累了可以直接吃饭。",
+      en: "Evenings are the coolest time. There are bike rental kiosks and a hawker centre in the park for dinner."
+    }
+  },
+  {
+    id: "dragon-playground", wiki: "Toa_Payoh_Dragon_Playground", cat: "playground", area: "Toa Payoh",
+    lat: 1.3319, lng: 103.8521, free: "yes", hours: 1,
+    name: { zh: "大巴窑龙形游乐场", en: "Toa Payoh Dragon Playground" },
+    intro: {
+      zh: "1979 年建的磨石子龙形游乐场，是新加坡少数留下来的老式游乐场，很多本地人小时候都玩过。",
+      en: "A terrazzo dragon playground built in 1979, one of the few old-style playgrounds left in Singapore."
+    },
+    tips: {
+      zh: "在组屋区里，就在 Toa Payoh Lorong 6，去的时候小声一点；顺路可以逛大巴窑中心吃东西。",
+      en: "It sits among HDB flats on Toa Payoh Lorong 6, so keep the noise down. Toa Payoh Central is nearby for food."
+    }
   }
 ];
 
@@ -363,5 +442,6 @@ window.CATEGORIES = {
   nature:   { zh: "自然", en: "Nature" },
   culture:  { zh: "人文街区", en: "Culture" },
   hiking:   { zh: "徒步", en: "Hiking" },
-  family:   { zh: "亲子乐园", en: "Family" }
+  family:   { zh: "亲子乐园", en: "Family" },
+  playground: { zh: "游乐场", en: "Playgrounds" }
 };

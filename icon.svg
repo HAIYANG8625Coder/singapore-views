@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Original "double lions" mark for Singapore Views: two stylised lion heads on Singapore red.
+       Drawn for this site; it is not the coat of arms or the Lion Head symbol. -->
+  <rect width="64" height="64" rx="14" fill="#d7263d"/>
+  <g transform="rotate(-8 17.5 33)">
+    <polygon points="17.50,18.50 19.86,22.67 23.79,19.94 24.11,24.71 28.84,23.96 27.05,28.40 31.64,29.77 28.10,33.00 31.64,36.23 27.05,37.60 28.84,42.04 24.11,41.29 23.79,46.06 19.86,43.33 17.50,47.50 15.14,43.33 11.21,46.06 10.89,41.29 6.16,42.04 7.95,37.60 3.36,36.23 6.90,33.00 3.36,29.77 7.95,28.40 6.16,23.96 10.89,24.71 11.21,19.94 15.14,22.67" fill="#f6c344"/>
+    <circle cx="11.3" cy="25.6" r="3.1" fill="#fff"/><circle cx="23.7" cy="25.6" r="3.1" fill="#fff"/>
+    <circle cx="11.3" cy="25.6" r="1.4" fill="#f0a3ad"/><circle cx="23.7" cy="25.6" r="1.4" fill="#f0a3ad"/>
+    <circle cx="17.5" cy="33" r="8.6" fill="#fff"/>
+    <circle cx="14.4" cy="31.2" r="1.35" fill="#5c0a16"/><circle cx="20.6" cy="31.2" r="1.35" fill="#5c0a16"/>
+    <path d="M15.8 34.4h3.4l-1.7 2z" fill="#5c0a16"/>
+    <path d="M17.5 36.4c-.6 1.6-2.6 2-3.6 1M17.5 36.4c.6 1.6 2.6 2 3.6 1" stroke="#5c0a16" stroke-width="1" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(8 46.5 33)">
+    <polygon points="46.50,18.50 48.86,22.67 52.79,19.94 53.11,24.71 57.84,23.96 56.05,28.40 60.64,29.77 57.10,33.00 60.64,36.23 56.05,37.60 57.84,42.04 53.11,41.29 52.79,46.06 48.86,43.33 46.50,47.50 44.14,43.33 40.21,46.06 39.89,41.29 35.16,42.04 36.95,37.60 32.36,36.23 35.90,33.00 32.36,29.77 36.95,28.40 35.16,23.96 39.89,24.71 40.21,19.94 44.14,22.67" fill="#f6c344"/>
+    <circle cx="40.3" cy="25.6" r="3.1" fill="#fff"/><circle cx="52.7" cy="25.6" r="3.1" fill="#fff"/>
+    <circle cx="40.3" cy="25.6" r="1.4" fill="#f0a3ad"/><circle cx="52.7" cy="25.6" r="1.4" fill="#f0a3ad"/>
+    <circle cx="46.5" cy="33" r="8.6" fill="#fff"/>
+    <circle cx="43.4" cy="31.2" r="1.35" fill="#5c0a16"/><circle cx="49.6" cy="31.2" r="1.35" fill="#5c0a16"/>
+    <path d="M44.8 34.4h3.4l-1.7 2z" fill="#5c0a16"/>
+    <path d="M46.5 36.4c-.6 1.6-2.6 2-3.6 1M46.5 36.4c.6 1.6 2.6 2 3.6 1" stroke="#5c0a16" stroke-width="1" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

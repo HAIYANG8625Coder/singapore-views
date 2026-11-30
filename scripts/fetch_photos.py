@@ -71,6 +71,9 @@ def main():
     (ROOT / "images").mkdir(exist_ok=True)
 
     for sid, wiki, override in spots:
+        if wiki == "none":
+            print(f"skip {sid} (no free photo; placeholder card)")
+            continue
         dest = ROOT / "images" / f"{sid}.jpg"
         if sid in photos and override and photos[sid]["file"] != override:
             pass  # photoFile changed since the last run: fetch again

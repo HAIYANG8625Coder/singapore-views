@@ -233,5 +233,41 @@ window.PHOTOS = {
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "path": "images/rail-corridor.jpg"
+  },
+  "admiralty-park": {
+    "file": "File:Admiralty Park South.jpg",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/08/Admiralty_Park_South.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "page": "https://commons.wikimedia.org/wiki/File:Admiralty_Park_South.jpg",
+    "author": "Gemsdare",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "path": "images/admiralty-park.jpg"
+  },
+  "west-coast-park": {
+    "file": "File:Aerial panorama of West Coast Park, shot 2016.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Aerial_panorama_of_West_Coast_Park%2C_shot_2016.jpg/1280px-Aerial_panorama_of_West_Coast_Park%2C_shot_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Aerial_panorama_of_West_Coast_Park,_shot_2016.jpg",
+    "author": "Bob T",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "path": "images/west-coast-park.jpg"
+  },
+  "east-coast-park": {
+    "file": "File:(SGP-Singapore) East Coast Park Zone B 2026-01-25.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%28SGP-Singapore%29_East_Coast_Park_Zone_B_2026-01-25.jpg/1280px-%28SGP-Singapore%29_East_Coast_Park_Zone_B_2026-01-25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_East_Coast_Park_Zone_B_2026-01-25.jpg",
+    "author": "S5A-0043",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "path": "images/east-coast-park.jpg"
+  },
+  "dragon-playground": {
+    "file": "File:Original \"Toa Payoh Dragon Playground\", Singapore (2025) - img 09.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Original_%22Toa_Payoh_Dragon_Playground%22%2C_Singapore_%282025%29_-_img_09.jpg/1280px-Original_%22Toa_Payoh_Dragon_Playground%22%2C_Singapore_%282025%29_-_img_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Original_%22Toa_Payoh_Dragon_Playground%22,_Singapore_(2025)_-_img_09.jpg",
+    "author": "Chainwit.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "path": "images/dragon-playground.jpg"
   }
 };

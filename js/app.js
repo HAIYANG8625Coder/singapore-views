@@ -24,7 +24,18 @@
         "⚡ 打雷就离开空旷的地方和山顶，别在大树下躲雨。",
         "🐒 不要给猴子喂食，食物和塑料袋收进包里；遇到蛇和巨蜥保持距离。",
         "🗺 出发前在 NParks 官网查看步道是否临时关闭，留在标记好的路线上。"
-      ]
+      ],
+      playTitle: "带孩子去游乐场之前",
+      playIntro: "新加坡的公园游乐场大多免费，好几个还有玩水区。下面几条能让一天玩得更顺。",
+      playTips: [
+        "☀️ 上午 10 点前或下午 4 点后去，中午的滑梯和地面会晒得很烫。",
+        "👙 去玩水区要带泳衣、毛巾和一套替换衣服。",
+        "🛠 玩水区和部分游乐场有固定的维护日，出发前查官网的开放时间。",
+        "🌧 下过雨地面湿滑，打雷时游乐场会暂停开放，先找地方躲雨。",
+        "💧 带水和防晒，很多公园里有饮水机和厕所。"
+      ],
+      noPhoto: "暂无免费授权照片",
+      noPhotoHint: "点下面的「小红书」看真实照片"
     },
     en: {
       title: "Singapore Views", subtitle: `${N} places worth your time, with photos, tips, maps and directions.`,
@@ -45,7 +56,18 @@
         "⚡ If you hear thunder, leave open ground and summits, and don't shelter under tall trees.",
         "🐒 Don't feed the monkeys and keep food and plastic bags in your pack. Give snakes and monitor lizards space.",
         "🗺 Check the NParks website for trail closures before you go, and stay on marked paths."
-      ]
+      ],
+      playTitle: "Before you take the kids to a playground",
+      playIntro: "Most park playgrounds in Singapore are free, and several have water play. A few tips make the day easier.",
+      playTips: [
+        "☀️ Go before 10 am or after 4 pm. At midday the slides and the ground get very hot.",
+        "👙 For water play, bring swimwear, a towel and a change of clothes.",
+        "🛠 Water play areas and some playgrounds have maintenance days, so check opening hours first.",
+        "🌧 Surfaces are slippery after rain, and playgrounds close during thunderstorms.",
+        "💧 Bring water and sunscreen. Many parks have drinking fountains and toilets."
+      ],
+      noPhoto: "No free-licence photo yet",
+      noPhotoHint: "Tap Xiaohongshu below for real photos"
     }
   };
 
@@ -87,17 +109,24 @@
 
   function renderList() {
     const L = state.lang, items = visible();
-    const guide = state.cat === "hiking" ? `<aside class="hike-guide">
-        <h2>🌿 ${t().hikeTitle}</h2><p>${t().hikeIntro}</p>
-        <ul>${t().hikeTips.map((x) => `<li>${x}</li>`).join("")}</ul>
-        <a href="https://www.nparks.gov.sg/gardens-parks-and-nature/park-trails" target="_blank" rel="noopener">NParks ↗</a>
+    const G = {
+      hiking: { cls: "", icon: "🌿", title: t().hikeTitle, intro: t().hikeIntro, tips: t().hikeTips,
+        link: "https://www.nparks.gov.sg/gardens-parks-and-nature/park-trails" },
+      playground: { cls: "play", icon: "🛝", title: t().playTitle, intro: t().playIntro, tips: t().playTips,
+        link: "https://www.nparks.gov.sg/gardens-parks-and-nature/parks-and-nature-reserves" }
+    }[state.cat];
+    const guide = G ? `<aside class="hike-guide ${G.cls}">
+        <h2>${G.icon} ${G.title}</h2><p>${G.intro}</p>
+        <ul>${G.tips.map((x) => `<li>${x}</li>`).join("")}</ul>
+        <a href="${G.link}" target="_blank" rel="noopener">NParks ↗</a>
       </aside>` : "";
     $("#listView").innerHTML = guide + (items.length ? items.map((s) => {
       const p = PHOTOS[s.id];
       const other = L === "zh" ? s.name.en : s.name.zh;
       return `<button type="button" class="card" data-id="${s.id}" aria-label="${esc(s.name[L])}">
         <div class="ph">
-          ${p ? `<img src="${p.path}" alt="${esc(s.name[L])}" loading="lazy" decoding="async">` : ""}
+          ${p ? `<img src="${p.path}" alt="${esc(s.name[L])}" loading="lazy" decoding="async">`
+              : `<div class="nophoto"><b>${s.cat === "playground" ? "🛝" : "📷"}</b><small>${t().noPhoto}</small></div>`}
           <span class="badge ${s.free}">${t().free[s.free]}</span>
         </div>
         <div class="txt">
@@ -123,8 +152,9 @@
     }
     layer.clearLayers();
     const pts = visible().map((s) => {
-      const mk = s.trail
-        ? L.circleMarker([s.lat, s.lng], { radius: 9, color: "#fff", weight: 2, fillColor: "#2f7d32", fillOpacity: 1 })
+      const dot = s.trail ? "#2f7d32" : s.cat === "playground" ? "#f28c28" : null;
+      const mk = dot
+        ? L.circleMarker([s.lat, s.lng], { radius: 9, color: "#fff", weight: 2, fillColor: dot, fillOpacity: 1 })
         : L.marker([s.lat, s.lng]);
       mk.addTo(layer).bindPopup(
         `<div class="pop"><b>${esc(s.name[state.lang])}</b>${esc(s.area)}<br><button type="button" data-id="${s.id}">${t().details}</button></div>`
@@ -152,7 +182,8 @@
     $("#sheetBody").innerHTML = `
       <button type="button" class="close" data-close aria-label="Close">×</button>
       ${p ? `<img class="hero-img" src="${p.path}" alt="${esc(s.name[L])}">
-        <div class="credit">${t().photo}: <a href="${p.page}" target="_blank" rel="noopener">${esc(p.author)}</a>, ${esc(p.license)}</div>` : ""}
+        <div class="credit">${t().photo}: <a href="${p.page}" target="_blank" rel="noopener">${esc(p.author)}</a>, ${esc(p.license)}</div>`
+        : `<div class="nophoto big"><b>${s.cat === "playground" ? "🛝" : "📷"}</b><small>${t().noPhoto} · ${t().noPhotoHint}</small></div>`}
       <div class="inner">
         <h2 id="sheetTitle">${esc(s.name[L])}</h2><div class="en">${esc(other)}</div>
         <div class="facts"><span>📍 ${esc(s.area)}</span><span>⏱ ${t().hours(s.hours)}</span><span>🎟 ${t().free[s.free]}</span></div>
