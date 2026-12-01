@@ -235,13 +235,14 @@ window.PHOTOS = {
     "path": "images/rail-corridor.jpg"
   },
   "admiralty-park": {
-    "file": "File:Admiralty Park South.jpg",
-    "src": "https://upload.wikimedia.org/wikipedia/commons/0/08/Admiralty_Park_South.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "page": "https://commons.wikimedia.org/wiki/File:Admiralty_Park_South.jpg",
-    "author": "Gemsdare",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "path": "images/admiralty-park.jpg"
+    "file": "Admiralty Park West",
+    "src": "https://live.staticflickr.com/8731/17487512185_5392d45c22_b.jpg",
+    "page": "https://www.flickr.com/photos/96289040@N00/17487512185",
+    "author": "aamanatullah",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "path": "images/admiralty-park.jpg",
+    "via": "Openverse"
   },
   "west-coast-park": {
     "file": "File:Aerial panorama of West Coast Park, shot 2016.jpg",
@@ -269,5 +270,15 @@ window.PHOTOS = {
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "path": "images/dragon-playground.jpg"
+  },
+  "gbtb-children": {
+    "file": "Gardens by the Bay - Children's Garden 02.jpg",
+    "src": "https://live.staticflickr.com/2924/14271437464_d865aabf22_b.jpg",
+    "page": "https://www.flickr.com/photos/44343967@N00/14271437464",
+    "author": "準建築人手札網站 Forgemind ArchiMedia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "path": "images/gbtb-children.jpg",
+    "via": "Openverse"
   }
 };

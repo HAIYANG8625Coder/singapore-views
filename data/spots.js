@@ -1,5 +1,6 @@
 // Singapore spots. Intros and tips are our own words.
-// wiki: English Wikipedia page used to find a free-licence photo ("none" = no free photo; the card shows a placeholder).
+// wiki: English Wikipedia page used to find a free-licence photo. "none" = the script skips it: either there is no free
+//   photo (the card shows a placeholder) or the photo was added by hand from Openverse (see data/photos.js, "via").
 // photoFile: optional Wikimedia Commons file to use instead of the page's main image.
 // trail: hiking spots only. km = usual walk, diff = easy | moderate | hard, start = how to get there.
 // free: "yes" | "partly" (free to enter, some parts paid) | "no"
@@ -382,7 +383,7 @@ window.SPOTS = [
     }
   },
   {
-    id: "admiralty-park", wiki: "Admiralty_Park", cat: "playground", area: "Woodlands",
+    id: "admiralty-park", wiki: "none", cat: "playground", area: "Woodlands",
     lat: 1.4464, lng: 103.7807, free: "yes", hours: 3,
     name: { zh: "海军部公园", en: "Admiralty Park" },
     intro: {

@@ -17,7 +17,7 @@ Then open http://127.0.0.1:8642. Add `#<spot-id>` to the URL (for example `#sent
 | What | Source |
 |---|---|
 | Intros and tips (中文 + English) | Written for this site in `data/spots.js` |
-| Photos | Wikimedia Commons (free licences), downloaded to `images/`. Credits are kept in `data/photos.js` and shown on every photo and on the "Photo credits" page |
+| Photos | Wikimedia Commons, plus two from Openverse / Flickr (free licences, checked on the source page), downloaded to `images/`. Credits are kept in `data/photos.js` and shown on every photo and on the "Photo credits" page |
 | Spot map | Google Maps embed (free, no key) |
 | Overview map | Leaflet + OpenStreetMap |
 | Xiaohongshu / Google | Search links that open XHS or Google for that spot. We don't copy their posts or photos: they belong to their creators, and XHS forbids scraping |

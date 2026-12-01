@@ -72,7 +72,7 @@ def main():
 
     for sid, wiki, override in spots:
         if wiki == "none":
-            print(f"skip {sid} (no free photo; placeholder card)")
+            print(f"skip {sid} (wiki: none, placeholder or hand-added photo)")
             continue
         dest = ROOT / "images" / f"{sid}.jpg"
         if sid in photos and override and photos[sid]["file"] != override:
