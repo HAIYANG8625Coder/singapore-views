@@ -6,6 +6,7 @@
   const N = SPOTS.length;
   const T = {
     zh: {
+      storyCta: "跟小狮子小小听新加坡的故事", storySub: "动画故事 · 7 章 · 小测验",
       title: "新加坡看点", subtitle: `${N} 个值得去的地方，照片、介绍、地图和导航都在这里。`,
       list: "列表", map: "地图", credits: "图片来源与授权",
       footNote: "介绍和小贴士为本站原创；营业时间和票价以官方为准。",
@@ -38,6 +39,7 @@
       noPhotoHint: "点下面的「小红书」看真实照片"
     },
     en: {
+      storyCta: "The story of Singapore with Windy", storySub: "Anime story · 7 chapters · quizzes",
       title: "Singapore Views", subtitle: `${N} places worth your time, with photos, tips, maps and directions.`,
       list: "List", map: "Map", credits: "Photo credits",
       footNote: "Intros and tips are written for this site. Check official sites for hours and prices.",

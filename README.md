@@ -1,8 +1,23 @@
 # Singapore Views · 新加坡看点
 
-A responsive guide to 32 Singapore spots, including 8 hiking trails (distance, difficulty, how to get there) and 6 playgrounds. It works on desktop and as an H5 page on phones (WeChat / XHS in-app browsers included). No build step: plain HTML, CSS and JS.
+A responsive guide to 32 Singapore spots, plus an anime history story with Windy the red lion, including 8 hiking trails (distance, difficulty, how to get there) and 6 playgrounds. It works on desktop and as an H5 page on phones (WeChat / XHS in-app browsers included). No build step: plain HTML, CSS and JS.
 
 **Live:** https://haiyang8625coder.github.io/singapore-views/ (GitHub Pages, redeploys on every push to `main`)
+
+## Lion City Story · 狮城的故事 (`story/`)
+
+An anime story of Singapore told by **Windy** (小小 in Chinese), an original red cub lion. The visitor picks English or 中文, then plays 7 chapters from Temasek to today, plus a culture corner. Each chapter has illustrated scenes, typewriter dialogue with Windy's six moods, a 3-question quiz, a Windy stamp and links back to the guide's spots.
+
+**Live:** https://haiyang8625coder.github.io/singapore-views/story/ (open a chapter directly with `#temasek`, `#raffles`, `#people`, `#war`, `#independence`, `#nation` or `#today`)
+
+| What | Where |
+|---|---|
+| Dialogue, quizzes and sources (中文 + English) | `story/data/story.js`, from the approved script in `design/script.md` |
+| Scenes | `story/img/scenes/*.webp`: AI-generated (HeyGen, gpt-image-2.6) for this site |
+| Windy cut-outs | `story/img/windy/*.webp`, cut from the character sheets in `design/lion/` |
+| Character rules | `design/lion/README.md`: keep him original (not the Merlion, the Lion Head symbol or Singa the Courtesy Lion) |
+
+Progress (language, stamps) is saved in the browser's `localStorage`. History facts are checked against the sources listed with each chapter.
 
 ## Run it locally
 
