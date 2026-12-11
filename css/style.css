@@ -247,6 +247,36 @@ main { max-width: 1180px; margin: 0 auto; padding: 18px 16px; }
 #creditsDlg h2, #creditsDlg .muted { padding: 0 20px; }
 #creditsDlg h2 { padding-top: 20px; }
 
+/* ---------- Kid's voice intros ---------- */
+.ear {
+  position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 16px; background: var(--gold); border: 2px solid #fff;
+  box-shadow: 0 3px 0 var(--gold-dark);
+}
+.listen {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin: 12px 0 4px; text-align: left;
+  background: var(--gold); color: var(--ink); border: 3px solid var(--gold-dark); border-radius: 20px;
+  padding: 6px 14px 6px 6px; box-shadow: 0 5px 0 var(--gold-dark); transition: transform .1s, box-shadow .1s;
+}
+.listen:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--gold-dark); }
+.listen img { width: 48px; height: 48px; border-radius: 50%; background: var(--cream); padding: 2px; flex: none; }
+.listen b { display: block; font-size: 16px; font-weight: 900; line-height: 1.25; }
+.listen small { font-size: 12px; font-weight: 700; color: #6b4a12; }
+.listen::after { content: "▶"; margin-left: auto; font-size: 18px; color: var(--red-dark); }
+.listen.on { background: var(--red); color: #fff; border-color: var(--red-dark); box-shadow: 0 5px 0 var(--red-dark); }
+.listen.on small { color: #ffe0d6; }
+.listen.on::after { content: "■"; color: #fff; }
+.wave { display: none; gap: 3px; align-items: center; height: 22px; margin-left: auto; }
+.listen.on .wave { display: flex; }
+.listen.on::after { margin-left: 8px; }
+.wave i { width: 4px; height: 8px; border-radius: 2px; background: #fff; animation: wave .8s ease-in-out infinite; }
+.wave i:nth-child(2) { animation-delay: .15s; } .wave i:nth-child(3) { animation-delay: .3s; } .wave i:nth-child(4) { animation-delay: .45s; }
+@keyframes wave { 50% { height: 22px; } }
+.said {
+  margin: 8px 0 0; background: var(--card); border: 2.5px dashed var(--gold); border-radius: 16px;
+  padding: 8px 12px; font-size: 14px; color: #4a3829;
+}
+
 /* ---------- Footer ---------- */
 .foot {
   text-align: center; color: var(--muted); font-size: 13px; font-weight: 600;

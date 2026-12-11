@@ -4,6 +4,18 @@ A responsive guide to 32 Singapore spots, plus an anime history story with Windy
 
 **Live:** https://haiyang8625coder.github.io/singapore-views/ (GitHub Pages, redeploys on every push to `main`)
 
+## Kid-voice intros · 听小导游讲
+
+Every spot has a 10–17 second spoken intro in 中文 and English, told by a young child (Windy's little friend, 小导游). Open a spot and press **听小导游讲 / Listen to our little guide**; cards with audio show a 🔊 badge.
+
+| What | Where |
+|---|---|
+| Scripts (both languages) | `data/voice.js`; readable copy in `design/voice-scripts.md` |
+| Audio | `audio/zh/<id>.mp3`, `audio/en/<id>.mp3` (64 clips, about 14 MB) |
+| Which spots have audio | `VOICE_READY` at the end of `data/voice.js` |
+
+The voice is a HeyGen instant clone made from a short recording, with the parent's permission. The raw recording stays out of the repo (`design/voice-tests/` is git-ignored). To change a line: edit `data/voice.js`, make a new clip with the same voice, and replace the mp3.
+
 ## Lion City Story · 狮城的故事 (`story/`)
 
 An anime story of Singapore told by **Windy** (小小 in Chinese), an original red cub lion. The visitor picks English or 中文, then plays 7 chapters from Temasek to today, plus a culture corner. Each chapter has illustrated scenes, typewriter dialogue with Windy's six moods, a 3-question quiz, a Windy stamp and links back to the guide's spots.

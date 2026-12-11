@@ -7,6 +7,7 @@
   const T = {
     zh: {
       heroBubble: "你好！我是小小，今天去哪儿玩？",
+      listen: "听小导游讲", listenSub: "小朋友的声音", stop: "停一下", hasVoice: "有声音",
       storyCta: "跟小狮子小小听新加坡的故事", storySub: "动画故事 · 7 章 · 小测验",
       title: "新加坡看点", subtitle: `${N} 个值得去的地方，照片、介绍、地图和导航都在这里。`,
       list: "列表", map: "地图", credits: "图片来源与授权",
@@ -41,6 +42,7 @@
     },
     en: {
       heroBubble: "Hi! I'm Windy. Where shall we go today?",
+      listen: "Listen to our little guide", listenSub: "A kid's voice", stop: "Stop", hasVoice: "Has audio",
       storyCta: "The story of Singapore with Windy", storySub: "Anime story · 7 chapters · quizzes",
       title: "Singapore Views", subtitle: `${N} places worth your time, with photos, tips, maps and directions.`,
       list: "List", map: "Map", credits: "Photo credits",
@@ -132,6 +134,7 @@
           ${p ? `<img src="${p.path}" alt="${esc(s.name[L])}" loading="lazy" decoding="async">`
               : `<div class="nophoto"><b>${s.cat === "playground" ? "🛝" : "📷"}</b><small>${t().noPhoto}</small></div>`}
           <span class="badge ${s.free}">${t().free[s.free]}</span>
+          ${hasVoice(s.id) ? `<span class="ear" title="${t().hasVoice}" aria-label="${t().hasVoice}">🔊</span>` : ""}
         </div>
         <div class="txt">
           <h3>${esc(s.name[L])}</h3><div class="en">${esc(other)}</div>
@@ -176,8 +179,28 @@
     v === "map" ? renderMap() : renderList();
   }
 
+  // Kid's voice intros (data/voice.js, audio/<lang>/<id>.mp3)
+  const player = new Audio();
+  const hasVoice = (id) => !!(window.VOICE_READY && VOICE_READY[state.lang]?.includes(id) && VOICE[id]);
+  function stopVoice() {
+    player.pause();
+    document.querySelectorAll(".listen.on").forEach((b) => { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); });
+  }
+  function toggleVoice(btn) {
+    if (btn.classList.contains("on")) return stopVoice();
+    stopVoice();
+    player.src = `audio/${state.lang}/${btn.dataset.listen}.mp3`;
+    player.currentTime = 0;
+    player.play().catch(stopVoice);
+    btn.classList.add("on"); btn.setAttribute("aria-pressed", "true");
+    const said = btn.parentElement.querySelector(".said");
+    if (said) said.hidden = false;
+  }
+  player.addEventListener("ended", stopVoice);
+
   // Detail sheet
   function openSpot(id, push = true) {
+    stopVoice();
     const s = SPOTS.find((x) => x.id === id);
     if (!s) return;
     const L = state.lang, p = PHOTOS[s.id], k = links(s);
@@ -189,6 +212,12 @@
         : `<div class="nophoto big"><b>${s.cat === "playground" ? "🛝" : "📷"}</b><small>${t().noPhoto} · ${t().noPhotoHint}</small></div>`}
       <div class="inner">
         <h2 id="sheetTitle">${esc(s.name[L])}</h2><div class="en">${esc(other)}</div>
+        ${hasVoice(s.id) ? `<button type="button" class="listen" data-listen="${s.id}" aria-pressed="false">
+          <img src="story/img/windy/face-laughing.webp" alt="">
+          <span><b>${t().listen}</b><small>${t().listenSub}</small></span>
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <p class="said" hidden>${esc(VOICE[s.id][L])}</p>` : ""}
         <div class="facts"><span>📍 ${esc(s.area)}</span><span>⏱ ${t().hours(s.hours)}</span><span>🎟 ${t().free[s.free]}</span></div>
         <p>${esc(s.intro[L])}</p>
         ${s.trail ? `<dl class="trail-box">
@@ -211,6 +240,7 @@
   }
 
   function closeSheet() {
+    stopVoice();
     const dlg = $("#sheet");
     if (dlg.open) dlg.close();
   }
@@ -230,6 +260,8 @@
 
   // Events
   document.addEventListener("click", (e) => {
+    const listen = e.target.closest("[data-listen]");
+    if (listen) return toggleVoice(listen);
     const card = e.target.closest("[data-id]");
     if (card) return openSpot(card.dataset.id);
     const chip = e.target.closest("[data-cat]");
@@ -246,6 +278,8 @@
     renderAll();
     if ($("#sheet").open) openSpot(location.hash.slice(1), false);
   });
+
+  $("#sheet").addEventListener("close", stopVoice);
 
   $("#creditsBtn").addEventListener("click", () => { renderCredits(); $("#creditsDlg").showModal(); });
 
