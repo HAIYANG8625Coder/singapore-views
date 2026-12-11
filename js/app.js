@@ -6,6 +6,7 @@
   const N = SPOTS.length;
   const T = {
     zh: {
+      heroBubble: "你好！我是小小，今天去哪儿玩？",
       storyCta: "跟小狮子小小听新加坡的故事", storySub: "动画故事 · 7 章 · 小测验",
       title: "新加坡看点", subtitle: `${N} 个值得去的地方，照片、介绍、地图和导航都在这里。`,
       list: "列表", map: "地图", credits: "图片来源与授权",
@@ -39,6 +40,7 @@
       noPhotoHint: "点下面的「小红书」看真实照片"
     },
     en: {
+      heroBubble: "Hi! I'm Windy. Where shall we go today?",
       storyCta: "The story of Singapore with Windy", storySub: "Anime story · 7 chapters · quizzes",
       title: "Singapore Views", subtitle: `${N} places worth your time, with photos, tips, maps and directions.`,
       list: "List", map: "Map", credits: "Photo credits",
@@ -154,10 +156,9 @@
     }
     layer.clearLayers();
     const pts = visible().map((s) => {
-      const dot = s.trail ? "#2f7d32" : s.cat === "playground" ? "#f28c28" : null;
-      const mk = dot
-        ? L.circleMarker([s.lat, s.lng], { radius: 9, color: "#fff", weight: 2, fillColor: dot, fillOpacity: 1 })
-        : L.marker([s.lat, s.lng]);
+      // Windy's colours: red for sights, green for trails, gold for playgrounds.
+      const dot = s.trail ? "#2f7d32" : s.cat === "playground" ? "#f6a623" : "#e8392f";
+      const mk = L.circleMarker([s.lat, s.lng], { radius: 10, color: "#fff", weight: 3, fillColor: dot, fillOpacity: 1 });
       mk.addTo(layer).bindPopup(
         `<div class="pop"><b>${esc(s.name[state.lang])}</b>${esc(s.area)}<br><button type="button" data-id="${s.id}">${t().details}</button></div>`
       );

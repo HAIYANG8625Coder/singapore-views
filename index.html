@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0f3b3a">
+  <meta name="theme-color" content="#e8392f">
   <meta name="format-detection" content="telephone=no">
   <title>新加坡看点 · Singapore Views</title>
   <meta name="description" content="新加坡 32 个值得去的地方、徒步路线和游乐场：照片、介绍、小贴士、地图和导航。">
@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="preload" as="image" href="story/img/scenes/merlion.webp">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -20,13 +21,17 @@
       <span class="brand"><img src="icon.svg" alt="" width="30" height="30"><span>SG<span class="dot">·</span>Views</span></span>
       <button class="lang" id="langBtn" type="button" aria-label="Switch language">EN</button>
     </div>
-    <h1 data-i18n="title">新加坡看点</h1>
-    <p class="sub" data-i18n="subtitle">32 个值得去的地方，照片、介绍、地图和导航都在这里。</p>
-    <a class="story-cta" href="story/">
-      <img src="story/img/windy/face-happy.webp" alt="" width="527" height="533">
-      <span><b data-i18n="storyCta">跟小狮子小小听新加坡的故事</b><small data-i18n="storySub">动画故事 · 7 章 · 小测验</small></span>
-      <span class="go" aria-hidden="true">›</span>
-    </a>
+    <div class="hero-main">
+      <h1 data-i18n="title">新加坡看点</h1>
+      <p class="sub" data-i18n="subtitle">32 个值得去的地方，照片、介绍、地图和导航都在这里。</p>
+      <a class="story-cta" href="story/">
+        <img src="story/img/windy/face-happy.webp" alt="" width="527" height="533">
+        <span><b data-i18n="storyCta">跟小狮子小小听新加坡的故事</b><small data-i18n="storySub">动画故事 · 7 章 · 小测验</small></span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <img class="windy" src="story/img/windy/windy-wave.webp" alt="" width="738" height="1058">
+    <p class="bubble" data-i18n="heroBubble" aria-hidden="true">你好！我是小小，今天去哪儿玩？</p>
   </header>
 
   <nav class="bar" aria-label="Filters">
