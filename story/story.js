@@ -239,7 +239,9 @@
   $("#gate").addEventListener("click", (e) => {
     const b = e.target.closest("[data-lang]");
     if (!b) return;
-    state.lang = b.dataset.lang; store.lang = state.lang; applyLang(); intro();
+    state.lang = b.dataset.lang; store.lang = state.lang; applyLang();
+    const h = location.hash.slice(1);
+    if (STORY.chapters.some((c) => c.id === h && c.lines)) { store.seenIntro = true; startChapter(h); } else intro();
   });
   $("#langBtn").addEventListener("click", () => {
     state.lang = state.lang === "zh" ? "en" : "zh"; store.lang = state.lang; applyLang();
