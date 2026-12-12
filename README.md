@@ -60,7 +60,7 @@ The icon is Windy, the site's original red cub lion (not the Merlion, Singapore'
 
 ## Illustrations
 
-A spot with no free-licence photo can use an original drawing: add `art: "images/<id>-art.jpg"` to it in `data/spots.js`. The card and details page label it "Illustration, not a photo". A real photo in `data/photos.js` takes over when there is one. Jacob Ballas Children's Garden uses this.
+A spot with no free-licence photo can use an original drawing: add `art: "images/<id>-art.jpg"` after its `wiki` line in `data/spots.js`. The card and details page label it "Illustration, not a photo". A real photo in `data/photos.js` takes over when there is one. Jacob Ballas Children's Garden uses this.
 
 ## Add or change a spot
 
