@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#1b2a4a">
   <meta name="format-detection" content="telephone=no">
   <title>Lion City Story · 狮城的故事</title>
-  <meta name="description" content="Windy the red lion tells the story of Singapore, from Temasek to today. 跟着红狮子小小，听新加坡的故事。">
+  <meta name="description" content="Our little guide tells the story of Singapore, from Temasek to today. 跟着小导游，听新加坡的故事。">
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preload" as="image" href="img/scenes/opening.webp">
@@ -25,9 +25,9 @@
 
     <!-- 1. Language gate -->
     <section class="screen gate" id="gate" hidden>
-      <img class="sprite wave" src="img/windy/windy-wave.webp" alt="Windy the red lion waving" width="738" height="1058">
+      <img class="sprite wave" data-guide="wave" src="img/boy/wave.webp" alt="Our little guide waving" width="313" height="668">
       <div class="bubble">
-        <p class="hi">Hi! I'm <b>Windy</b>!<br>你好！我是<b>小小</b>！</p>
+        <p class="hi" id="hi">Hi! I'm your <b>little guide</b>!<br>你好！我是<b>小导游</b>！</p>
         <p class="ask">English or 中文?</p>
         <div class="choose">
           <button type="button" class="big" data-lang="en">English</button>
@@ -49,9 +49,9 @@
 
     <!-- 3. Story player -->
     <section class="screen play" id="play" hidden>
-      <img class="sprite stand" id="stand" src="img/windy/windy-stand.webp" alt="" width="645" height="1016">
+      <img class="sprite stand" id="stand" data-guide="stand" src="img/boy/stand.webp" alt="" width="249" height="669">
       <div class="box" id="box" role="button" tabindex="0" aria-live="polite">
-        <img class="face" id="face" src="img/windy/face-happy.webp" alt="" width="527" height="533">
+        <img class="face" id="face" data-guide="face-happy" src="img/boy/face-happy.webp" alt="" width="284" height="284">
         <div class="say">
           <span class="name" id="who"></span>
           <p class="text" id="text"></p>
@@ -71,6 +71,7 @@
     </section>
   </div>
 
+  <script src="../data/guide.js"></script>
   <script src="../data/spots.js"></script>
   <script src="data/story.js"></script>
   <script src="story.js"></script>

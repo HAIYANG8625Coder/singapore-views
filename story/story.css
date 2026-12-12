@@ -194,3 +194,13 @@ img { display: block; max-width: 100%; }
 .fact .ico { font-size: 28px; line-height: 1; }
 .fact p { margin: 2px 0 0; font-size: 15px; line-height: 1.5; }
 #soundBtn { background: #ffe9c7; border-color: #fff; padding: 4px 10px; }
+
+/* The boy is taller and slimmer than the lion */
+.guide-boy .sprite.wave { width: min(27vw, 46vh, 270px); left: 12%; }
+.guide-boy .sprite.stand { width: min(19vw, 22vh, 165px); left: 5%; }
+.guide-boy .chap .stamp .mini { background: #ffe9c7; border-radius: 50%; }
+.guide-boy .bigstamp img { border-radius: 50%; }
+@media (max-aspect-ratio: 1/1) {
+  .guide-boy .sprite.wave { width: min(40vw, 23vh, 210px); left: 50%; top: 11%; }
+  .guide-boy .sprite.stand { width: 26vw; max-width: 120px; }
+}

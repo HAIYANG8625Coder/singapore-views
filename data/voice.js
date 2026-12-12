@@ -1,4 +1,4 @@
-// Short spoken intros for each spot, in a 5-year-old's voice (Windy's little friend, 小导游).
+// Short spoken intros for each spot, in a young child's voice (our little guide, 小导游).
 // Each line is about 15–20 seconds. Facts come from data/spots.js; keep them in step.
 // The audio is audio/<lang>/<id>.mp3, made with a HeyGen instant voice clone (see README).
 window.VOICE = {

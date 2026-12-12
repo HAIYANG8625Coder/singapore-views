@@ -6,11 +6,11 @@
   const N = SPOTS.length;
   const T = {
     zh: {
-      heroBubble: "你好！我是小小，今天去哪儿玩？",
+      heroBubble: "你好！我是小导游，今天去哪儿玩？",
       listen: "听小导游讲", listenSub: "小朋友的声音", stop: "停一下", hasVoice: "有声音",
-      guideTitle: "小小的好朋友：小导游", guideText: "每个地方都有小导游的介绍。点开一张卡片，按“听小导游讲”就能听到。",
+      guideTitle: "小导游和好朋友小小", guideText: "每个地方都有小导游的介绍。点开一张卡片，按“听小导游讲”就能听到。",
       guideNote: "声音由 AI 根据一位小朋友的录音生成，已得到家长同意。",
-      storyCta: "跟小狮子小小听新加坡的故事", storySub: "动画故事 · 7 章 · 小测验",
+      storyCta: "跟小导游听新加坡的故事", storySub: "动画故事 · 7 章 · 小测验",
       title: "新加坡看点", subtitle: `${N} 个值得去的地方，照片、介绍、地图和导航都在这里。`,
       list: "列表", map: "地图", credits: "图片来源与授权",
       footNote: "介绍和小贴士为本站原创；营业时间和票价以官方为准。",
@@ -43,11 +43,11 @@
       noPhotoHint: "点下面的「小红书」看真实照片"
     },
     en: {
-      heroBubble: "Hi! I'm Windy. Where shall we go today?",
+      heroBubble: "Hi! I'm your little guide. Where shall we go today?",
       listen: "Listen to our little guide", listenSub: "A kid's voice", stop: "Stop", hasVoice: "Has audio",
-      guideTitle: "Meet Windy's friend, our little guide", guideText: "Our little guide introduces every place. Open a card and press “Listen to our little guide”.",
+      guideTitle: "Our little guide and his friend Windy", guideText: "Our little guide introduces every place. Open a card and press “Listen to our little guide”.",
       guideNote: "The voice is AI-generated from a child's recording, with a parent's permission.",
-      storyCta: "The story of Singapore with Windy", storySub: "Anime story · 7 chapters · quizzes",
+      storyCta: "The story of Singapore with our little guide", storySub: "Anime story · 7 chapters · quizzes",
       title: "Singapore Views", subtitle: `${N} places worth your time, with photos, tips, maps and directions.`,
       list: "List", map: "Map", credits: "Photo credits",
       footNote: "Intros and tips are written for this site. Check official sites for hours and prices.",
@@ -86,6 +86,13 @@
     cat: "all",
     view: "list"
   };
+
+  // Backup guide: Windy the lion (set in data/guide.js)
+  if (window.GUIDE === "lion") {
+    Object.assign(T.zh, { heroBubble: "你好！我是小小，今天去哪儿玩？", guideTitle: "小小的好朋友：小导游", storyCta: "跟小狮子小小听新加坡的故事" });
+    Object.assign(T.en, { heroBubble: "Hi! I'm Windy. Where shall we go today?", guideTitle: "Meet Windy's friend, our little guide", storyCta: "The story of Singapore with Windy" });
+    document.querySelectorAll("[data-guide]").forEach((n) => { n.removeAttribute("width"); n.removeAttribute("height"); n.src = "story/" + guideImg(n.dataset.guide); });
+  }
 
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

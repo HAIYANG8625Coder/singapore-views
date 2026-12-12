@@ -5,28 +5,37 @@
 
   const T = {
     en: {
-      guide: "Guide", windy: "Windy", menuTitle: "Lion City Story", menuSub: "Pick a chapter. Windy will tell you the story.",
-      replay: "Replay Windy's hello", soon: "Coming soon", skip: "Skip ›", quizTitle: "Quiz time!", qOf: (i, n) => `Question ${i} of ${n}`,
-      right: ["Yes! You got it!", "Correct! Rawr!", "Great job!"], wrong: (a) => `Not quite. The answer is "${a}".`,
+      guide: "Guide", windy: "Little Guide", menuTitle: "Lion City Story", menuSub: "Pick a chapter. Our little guide will tell you the story.",
+      replay: "Replay the hello", soon: "Coming soon", skip: "Skip ›", quizTitle: "Quiz time!", qOf: (i, n) => `Question ${i} of ${n}`,
+      right: ["Yes! You got it!", "Correct! Yay!", "Great job!"], wrong: (a) => `Not quite. The answer is "${a}".`,
       next: "Next", finish: "See my stamp", stampTitle: (s, n) => `You got ${s} of ${n}!`,
       stampNote: "Chapter stamp collected!", visit: "Visit the real place", openGuide: "Photos, map and tips",
       again: "Play again", chapters: "All chapters", sources: "Where these facts come from", startQuiz: "Start the quiz",
       culture: "Culture corner", cultureSub: "Languages, Singlish, festivals and more", back: "Back",
       soundOn: "Sound is on. Turn it off", soundOff: "Sound is off. Turn it on", hear: "Listen",
-      voiceNote: "Windy's voice is AI-generated from a child's recording, with a parent's permission."
+      voiceNote: "The voice is AI-generated from a child's recording, with a parent's permission."
     },
     zh: {
-      guide: "看点", windy: "小小", menuTitle: "狮城的故事", menuSub: "选一章，小小讲故事给你听。",
-      replay: "再听一次小小的开场", soon: "即将推出", skip: "跳过 ›", quizTitle: "小测验！", qOf: (i, n) => `第 ${i} 题 / 共 ${n} 题`,
-      right: ["答对啦！", "没错！嗷呜～", "太棒了！"], wrong: (a) => `差一点！答案是"${a}"。`,
+      guide: "看点", windy: "小导游", menuTitle: "狮城的故事", menuSub: "选一章，小导游讲故事给你听。",
+      replay: "再听一次开场", soon: "即将推出", skip: "跳过 ›", quizTitle: "小测验！", qOf: (i, n) => `第 ${i} 题 / 共 ${n} 题`,
+      right: ["答对啦！", "没错！耶！", "太棒了！"], wrong: (a) => `差一点！答案是"${a}"。`,
       next: "下一题", finish: "领取印章", stampTitle: (s, n) => `答对 ${s} / ${n} 题！`,
       stampNote: "获得本章印章！", visit: "去看看真实的地方", openGuide: "照片、地图和小贴士",
       again: "再玩一次", chapters: "全部章节", sources: "这些知识的出处", startQuiz: "开始小测验",
       culture: "文化小角落", cultureSub: "语言、新式英语、节日……", back: "返回",
       soundOn: "声音已开，点击关闭", soundOff: "声音已关，点击打开", hear: "听一听",
-      voiceNote: "小小的声音由 AI 根据一位小朋友的录音生成，已得到家长同意。"
+      voiceNote: "声音由 AI 根据一位小朋友的录音生成，已得到家长同意。"
     }
   };
+
+  // Backup guide: Windy the lion (set in data/guide.js)
+  if (GUIDE === "lion") {
+    Object.assign(T.en, { windy: "Windy", menuSub: "Pick a chapter. Windy will tell you the story.", replay: "Replay Windy's hello", right: ["Yes! You got it!", "Correct! Rawr!", "Great job!"] });
+    Object.assign(T.zh, { windy: "小小", menuSub: "选一章，小小讲故事给你听。", replay: "再听一次小小的开场", right: ["答对啦！", "没错！嗷呜～", "太棒了！"] });
+    $("#hi").innerHTML = "Hi! I'm <b>Windy</b>!<br>你好！我是<b>小小</b>！";
+    document.querySelectorAll("[data-guide]").forEach((n) => { n.removeAttribute("width"); n.removeAttribute("height"); n.src = guideImg(n.dataset.guide); });
+    $(".sprite.wave").alt = "Windy the red lion waving";
+  }
 
   const store = {
     get sound() { return localStorage.getItem("sgv-sound") !== "0"; },
@@ -42,7 +51,7 @@
   const state = { lang: store.lang || (navigator.language.startsWith("zh") ? "zh" : "en"), screen: null, run: null };
   const t = () => T[state.lang];
 
-  // ---------- Windy's voice: audio/<lang>/<chapter>-<line>.mp3, lines count from 1 ----------
+  // ---------- voice: audio/<lang>/<chapter>-<line>.mp3, lines count from 1 ----------
   const voice = new Audio(); // one element for every clip, so phones keep allowing playback after the first tap
   let onSpoken = null, nextTimer = null, resume = false;
   const clip = (key) => `audio/${state.lang}/${key}.mp3`;
@@ -80,7 +89,7 @@
   }
   // Warm the cache so scene changes don't flash.
   const preload = (names) => [...new Set(names)].forEach((n) => { const i = new Image(); i.src = `img/scenes/${n}.webp`; });
-  ["happy", "thinking", "surprised", "sad", "proud", "laughing"].forEach((m) => { const i = new Image(); i.src = `img/windy/face-${m}.webp`; });
+  ["happy", "thinking", "surprised", "sad", "proud", "laughing"].forEach((m) => { const i = new Image(); i.src = guideImg("face-" + m); });
 
   // ---------- screens ----------
   function show(id, { dim = false, title = "" } = {}) {
@@ -145,7 +154,7 @@
   function renderLine() {
     const r = state.run, line = r.lines[r.i];
     setBg(line.bg);
-    const face = $("#face"), src = `img/windy/face-${line.mood}.webp`;
+    const face = $("#face"), src = guideImg("face-" + line.mood);
     if (!face.src.endsWith(src)) { face.src = src; face.classList.remove("swap"); void face.offsetWidth; face.classList.add("swap"); }
     const stand = $("#stand"); stand.classList.remove("hop"); void stand.offsetWidth;
     if (["surprised", "laughing", "proud"].includes(line.mood)) stand.classList.add("hop");
@@ -185,7 +194,7 @@
       return `<li><button type="button" class="chap${open ? "" : " locked"}" data-ch="${c.id}" ${open ? "" : 'aria-disabled="true"'}>
         <span class="num">${c.n}</span>
         <span class="meta"><span class="yr">${esc(typeof c.years === "object" ? c.years[state.lang] : c.years)}${open ? "" : " · " + t().soon}</span><span class="nm">${esc(c.title[state.lang])}</span></span>
-        <span class="stamp" aria-hidden="true">${open ? (st ? '<img class="mini" src="img/windy/face-proud.webp" alt="">' : "▶") : "🔒"}</span></button></li>`;
+        <span class="stamp" aria-hidden="true">${open ? (st ? '<img class="mini" src="' + guideImg("face-proud") + '" alt="">' : "▶") : "🔒"}</span></button></li>`;
     }).join("") + `<li><button type="button" class="chap culture" data-culture="1">
         <span class="num">★</span>
         <span class="meta"><span class="yr">${esc(t().cultureSub)}</span><span class="nm">${esc(t().culture)}</span></span>
@@ -209,7 +218,7 @@
       state.redraw = () => { $("#topTitle").textContent = `${c.n} · ${c.title[state.lang]}`; ask(); };
       const item = c.quiz[i], L = state.lang;
       $("#quizCard").innerHTML = `
-        <img class="face" src="img/windy/face-thinking.webp" alt="">
+        <img class="face" src="${guideImg("face-thinking")}" alt="">
         <h2>${t().quizTitle}</h2>
         <div class="step">${t().qOf(i + 1, c.quiz.length)}</div>
         <div class="q">${esc(item.q[L])}</div>
@@ -221,7 +230,7 @@
         if (ok) score += 1;
         $("#quizCard").querySelectorAll(".ans").forEach((x) => { x.disabled = true; if (+x.dataset.k === item.ok) x.classList.add("right"); });
         if (!ok) b.classList.add("wrong");
-        $("#quizCard .face").src = `img/windy/face-${ok ? "laughing" : "surprised"}.webp`;
+        $("#quizCard .face").src = guideImg("face-" + (ok ? "laughing" : "surprised"));
         $("#quizCard .feedback").textContent = ok ? t().right[i % t().right.length] : t().wrong(item.a[item.ok][L]);
         $("#quizCard .actions").hidden = false;
         $("#qNext").focus();
@@ -234,9 +243,9 @@
       const L = state.lang, n = c.quiz.length, mood = score === n ? "proud" : score > 0 ? "happy" : "sad";
       const spots = (c.spots || []).map((id) => (window.SPOTS || []).find((s) => s.id === id)).filter(Boolean);
       $("#quizCard").innerHTML = `
-        <img class="face" src="img/windy/face-${mood}.webp" alt="">
+        <img class="face" src="${guideImg("face-" + mood)}" alt="">
         <h2>${t().stampTitle(score, n)}</h2>
-        <div class="bigstamp" aria-hidden="true"><img src="img/windy/face-proud.webp" alt=""><span>${c.n}</span></div>
+        <div class="bigstamp" aria-hidden="true"><img src="${guideImg("face-proud")}" alt=""><span>${c.n}</span></div>
         <p>${t().stampNote}</p>
         ${spots.length ? `<h3 style="margin:14px 0 4px">📍 ${t().visit}</h3>` : ""}
         ${spots.map((s) => `<a class="spot" href="../#${s.id}"><img src="../images/${s.id}.jpg" alt=""><div><b>${esc(s.name[L])}</b><span>${t().openGuide} ›</span></div></a>`).join("")}
@@ -259,7 +268,7 @@
     state.redraw = culture;
     const L = state.lang;
     $("#quizCard").innerHTML = `
-      <img class="face" src="img/windy/face-laughing.webp" alt="">
+      <img class="face" src="${guideImg("face-laughing")}" alt="">
       <h2>${esc(C.title[L])}</h2>
       <div class="facts">${C.cards.map((k, n) => `<div class="fact"><span class="ico" aria-hidden="true">${k.icon}</span><div><b>${esc(k.t[L])}</b><p>${esc(k[L])}</p></div><button type="button" class="hear" data-hear="culture-${n + 1}" aria-label="${t().hear}: ${esc(k.t[L])}">🔊</button></div>`).join("")}</div>
       <div class="actions"><button type="button" class="big" id="toMenu">${t().chapters}</button></div>`;

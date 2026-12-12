@@ -6,7 +6,7 @@ A responsive guide to 32 Singapore spots, plus an anime history story with Windy
 
 ## Kid-voice intros · 听小导游讲
 
-Every spot has a 10–17 second spoken intro in 中文 and English, told by a young child (Windy's little friend, 小导游). Open a spot and press **听小导游讲 / Listen to our little guide**; cards with audio show a 🔊 badge.
+Every spot has a 10–17 second spoken intro in 中文 and English, told by a young child, our little guide (小导游). Open a spot and press **听小导游讲 / Listen to our little guide**; cards with audio show a 🔊 badge.
 
 | What | Where |
 |---|---|
@@ -19,19 +19,20 @@ The voice is a HeyGen instant clone (second version, 2026-12-12) made from a sho
 
 ## Lion City Story · 狮城的故事 (`story/`)
 
-An anime story of Singapore told by **Windy** (小小 in Chinese), an original red cub lion. The visitor picks English or 中文, then plays 7 chapters from Temasek to today, plus a culture corner. Each chapter has illustrated scenes, typewriter dialogue with Windy's six moods, a 3-question quiz, a Windy stamp and links back to the guide's spots.
+An anime story of Singapore told by **our little guide** (小导游), a cartoon boy. **Windy** (小小), an original red cub lion, was the first guide and is kept as a backup: set `window.GUIDE = "lion"` in `data/guide.js` to bring him back on both pages (pictures, names and wording). The visitor picks English or 中文, then plays 7 chapters from Temasek to today, plus a culture corner. Each chapter has illustrated scenes, typewriter dialogue with the guide's six moods, a 3-question quiz, a chapter stamp and links back to the guide's spots.
 
 **Live:** https://haiyang8625coder.github.io/singapore-views/story/ (open a chapter directly with `#temasek`, `#raffles`, `#people`, `#war`, `#independence`, `#nation` or `#today`)
 
 | What | Where |
 |---|---|
 | Dialogue, quizzes and sources (中文 + English) | `story/data/story.js`, from the approved script in `design/script.md` |
-| Windy's voice | `story/audio/<lang>/<chapter>-<line>.mp3`, lines count from 1 (106 clips, same HeyGen clone as the guide). It skips bracketed words, so change the clip when you change a line |
+| Narration | `story/audio/<lang>/<chapter>-<line>.mp3`, lines count from 1 (106 clips, same HeyGen clone as the guide). It skips bracketed words, so change the clip when you change a line |
 | Scenes | `story/img/scenes/*.webp`: AI-generated (HeyGen, gpt-image-2.6) for this site |
-| Windy cut-outs | `story/img/windy/*.webp`, cut from the character sheets in `design/lion/` |
+| Guide cut-outs | `story/img/boy/*.webp` (6 faces, `stand`, `wave`) |
+| Windy cut-outs (backup) | `story/img/windy/*.webp`, cut from the character sheets in `design/lion/` |
 | Character rules | `design/lion/README.md`: keep him original (not the Merlion, the Lion Head symbol or Singa the Courtesy Lion) |
 
-With sound on (🔊 in the header), Windy reads each line and moves to the next one by himself; the last line waits for a tap before the quiz.
+With sound on (🔊 in the header), the guide reads each line and moves to the next one by himself; the last line waits for a tap before the quiz.
 
 Progress (language, sound, stamps) is saved in the browser's `localStorage`. History facts are checked against the sources listed with each chapter.
 

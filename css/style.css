@@ -28,7 +28,17 @@ body {
 img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; }
 
-/* ---------- Hero: anime scene + Windy ---------- */
+/* Guide faces: the boy, or Windy the lion as a backup (data/guide.js) */
+:root {
+  --g-thinking: url(../story/img/boy/face-thinking.webp); --g-laughing: url(../story/img/boy/face-laughing.webp);
+  --g-happy: url(../story/img/boy/face-happy.webp); --g-proud: url(../story/img/boy/face-proud.webp);
+}
+.guide-lion {
+  --g-thinking: url(../story/img/windy/face-thinking.webp); --g-laughing: url(../story/img/windy/face-laughing.webp);
+  --g-happy: url(../story/img/windy/face-happy.webp); --g-proud: url(../story/img/windy/face-proud.webp);
+}
+
+/* ---------- Hero: anime scene + guide ---------- */
 .hero {
   position: relative; overflow: hidden; color: #fff;
   padding: calc(14px + env(safe-area-inset-top)) 20px 26px;
@@ -92,11 +102,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .story-cta small { color: var(--muted); font-size: 13px; font-weight: 600; }
 .story-cta .go { margin-left: auto; color: var(--red); font-size: 28px; font-weight: 900; padding-left: 6px; }
 
+/* The boy is taller and slimmer than the lion */
+.guide-boy .windy { width: min(14vw, 168px); right: 24%; }
+.guide-boy .bubble { right: calc(24% + min(14vw, 168px) + 14px); bottom: 290px; }
+
 /* Phones and tablets: Windy top-left, the Merlion stays visible on the right */
 @media (max-width: 900px) {
   .hero { min-height: 470px; background-position: 100% 50%; }
   .windy { width: 132px; left: 8px; right: auto; bottom: auto; top: calc(60px + env(safe-area-inset-top)); }
   .bubble { left: 146px; right: auto; bottom: auto; top: calc(84px + env(safe-area-inset-top)); max-width: 160px; font-size: 13px; }
+  .guide-boy .hero { min-height: 530px; }
+  .guide-boy .windy { width: 88px; left: 18px; right: auto; }
+  .guide-boy .bubble { left: 126px; right: auto; bottom: auto; }
   .bubble::after { right: auto; left: -18px; bottom: auto; top: 14px; border: 8px solid transparent; border-right: 10px solid var(--red); }
 }
 
@@ -163,7 +180,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 18px 16px; }
 }
 .hike-guide::before {
   content: ""; position: absolute; left: 14px; top: 16px; width: 66px; height: 66px; border-radius: 50%;
-  background: var(--cream) url(../story/img/windy/face-thinking.webp) center / 88% no-repeat; border: 3px solid #fff;
+  background: var(--cream) var(--g-thinking) center / 88% no-repeat; border: 3px solid #fff;
 }
 .hike-guide h2 { margin: 0 0 4px; font-size: 21px; font-weight: 900; }
 .hike-guide p { margin: 0 0 8px; opacity: .92; }
@@ -178,7 +195,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 18px 16px; }
 .trail-box dd { margin: 0; font-size: 14px; }
 
 .hike-guide.play { background: var(--gold); color: var(--ink); border-color: var(--gold-dark); box-shadow: 0 6px 0 var(--gold-dark); }
-.hike-guide.play::before { background-image: url(../story/img/windy/face-laughing.webp); }
+.hike-guide.play::before { background-image: var(--g-laughing); }
 .hike-guide.play a { color: var(--red-dark); }
 .nophoto { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   background: linear-gradient(135deg, #fff1dc, #ffd9a6); color: var(--red-dark); text-align: center; padding: 12px; }
@@ -226,7 +243,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 18px 16px; }
 }
 .tip::before {
   content: ""; position: absolute; left: 8px; top: 8px; width: 46px; height: 46px; border-radius: 50%;
-  background: var(--cream) url(../story/img/windy/face-happy.webp) center / 90% no-repeat;
+  background: var(--cream) var(--g-happy) center / 90% no-repeat;
 }
 .tip b { display: block; font-size: 13px; color: var(--gold-dark); font-weight: 900; }
 .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
@@ -296,7 +313,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 18px 16px; }
 }
 .foot::before {
   content: ""; display: block; width: 64px; height: 64px; margin: 0 auto 6px; border-radius: 50%;
-  background: var(--cream) url(../story/img/windy/face-proud.webp) center / 88% no-repeat; border: 3px solid var(--red);
+  background: var(--cream) var(--g-proud) center / 88% no-repeat; border: 3px solid var(--red);
 }
 .link { border: 0; background: none; color: var(--red-dark); text-decoration: underline; font-weight: 800; }
 
