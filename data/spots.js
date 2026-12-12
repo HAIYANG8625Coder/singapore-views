@@ -428,17 +428,17 @@ window.SPOTS = [
     }
   },
   {
-    id: "dragon-playground", wiki: "Toa_Payoh_Dragon_Playground", cat: "playground", area: "Toa Payoh",
-    art: "images/dragon-playground-art.jpg", artFromPhoto: true,
-    lat: 1.3319, lng: 103.8521, free: "yes", hours: 1,
-    name: { zh: "大巴窑龙形游乐场", en: "Toa Payoh Dragon Playground" },
+    id: "heights-park", wiki: "none", cat: "playground", area: "Toa Payoh",
+    art: "images/heights-park-art.jpg",
+    lat: 1.3345, lng: 103.8442, free: "yes", hours: 2,
+    name: { zh: "大巴窑 Heights Park 戏水游乐场", en: "Play @ Heights Park, Toa Payoh" },
     intro: {
-      zh: "1979 年建的磨石子龙形游乐场，是新加坡少数留下来的老式游乐场，很多本地人小时候都玩过。",
-      en: "A terrazzo dragon playground built in 1979, one of the few old-style playgrounds left in Singapore."
+      zh: "组屋区里的免费戏水游乐场，有弯弯的小船水道、海盗船和喷泉；旁边还有沙池、飞索、吊桥和滑梯。",
+      en: "A free neighbourhood water playground with a winding toy-boat channel, a play ship and fountains, plus a sand pit, flying fox, hanging walkway and slides next to it."
     },
     tips: {
-      zh: "在组屋区里，就在 Toa Payoh Lorong 6，去的时候小声一点；顺路可以逛大巴窑中心吃东西。",
-      en: "It sits among HDB flats on Toa Payoh Lorong 6, so keep the noise down. Toa Payoh Central is nearby for food."
+      zh: "在 Toa Payoh Lorong 2 第 144 座组屋前面。戏水区一般早上 8 点到晚上 9 点开放，有冲洗的地方；带上泳衣、毛巾和一只小玩具船。",
+      en: "It's in front of Block 144, Toa Payoh Lorong 2. The water area usually runs from 8 am to 9 pm and has showers. Bring swimwear, a towel and a small toy boat."
     }
   }
 ];

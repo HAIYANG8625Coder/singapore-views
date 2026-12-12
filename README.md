@@ -60,7 +60,7 @@ The icon is Windy, the site's original red cub lion (not the Merlion, Singapore'
 
 ## Illustrations
 
-The playground spots use original cartoon drawings of our little guide playing there. Set `art: "images/<id>-art.jpg"` in `data/spots.js`, between the `wiki` line and any `photoFile` line. The card and the top of the details page show the drawing, labelled "Illustration, not a photo"; the real photo, when there is one, stays on the details page with its credit. Never draw from a photo without a free licence. If a drawing is adapted from a free-licence photo, add `artFromPhoto: true` so the page says so (the Dragon Playground uses its CC BY photo).
+The playground spots use original cartoon drawings of our little guide playing there. Set `art: "images/<id>-art.jpg"` in `data/spots.js`, between the `wiki` line and any `photoFile` line. The card and the top of the details page show the drawing, labelled "Illustration, not a photo"; the real photo, when there is one, stays on the details page with its credit. Never draw from a photo without a free licence. If a drawing is adapted from a free-licence photo, add `artFromPhoto: true` so the page says so.
 
 ## Add or change a spot
 

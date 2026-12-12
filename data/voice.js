@@ -126,9 +126,9 @@ window.VOICE = {
     zh: "东海岸公园在海边，好长好长！有沙滩、游乐场，还可以租自行车一直骑。傍晚的海风吹着好舒服。玩累了，还可以在这里吃好吃的！",
     en: "East Coast Park is by the sea and it's super long! There are beaches and playgrounds, and you can rent a bike and ride and ride. The sea breeze feels so nice in the evening. When you're tired, there's yummy food here too!"
   },
-  "dragon-playground": {
-    zh: "看，一条大龙！这是大巴窑的龙形游乐场，一九七九年就有了，爸爸妈妈小时候可能也玩过哦！可以从龙的身体里钻过去。它在住家的旁边，我们要小声一点。",
-    en: "Look, a big dragon! This is the Toa Payoh Dragon Playground. It was built in 1979, so maybe your mum and dad played here when they were little! You can crawl through the dragon's body. People live nearby, so let's be quiet."
+  "heights-park": {
+    zh: "快来大巴窑玩水吧！这里有一条弯弯曲曲的小水道，可以放小船，看它一直漂、一直漂！还有一艘海盗船和会喷水的喷泉。旁边有滑梯和摇摇晃晃的吊桥，而且是免费的哦！记得带毛巾和小船！",
+    en: "Let's play with water in Toa Payoh! There's a long wiggly water channel. Put your toy boat in and watch it float away! There's a pirate ship and a splashy fountain too. Next to it are slides and a wobbly bridge. And it's free! Remember your towel and your little boat!"
   }
 };
 

@@ -262,15 +262,6 @@ window.PHOTOS = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "path": "images/east-coast-park.jpg"
   },
-  "dragon-playground": {
-    "file": "File:Original \"Toa Payoh Dragon Playground\", Singapore (2025) - img 09.jpg",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Original_%22Toa_Payoh_Dragon_Playground%22%2C_Singapore_%282025%29_-_img_09.jpg/1280px-Original_%22Toa_Payoh_Dragon_Playground%22%2C_Singapore_%282025%29_-_img_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Original_%22Toa_Payoh_Dragon_Playground%22,_Singapore_(2025)_-_img_09.jpg",
-    "author": "Chainwit.",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "path": "images/dragon-playground.jpg"
-  },
   "gbtb-children": {
     "file": "Gardens by the Bay - Children's Garden 02.jpg",
     "src": "https://live.staticflickr.com/2924/14271437464_d865aabf22_b.jpg",
