@@ -39,6 +39,7 @@
         "🌧 下过雨地面湿滑，打雷时游乐场会暂停开放，先找地方躲雨。",
         "💧 带水和防晒，很多公园里有饮水机和厕所。"
       ],
+      art: "插画，非实景照片", artCredit: "本站原创 AI 插画",
       noPhoto: "暂无免费授权照片",
       noPhotoHint: "点下面的「小红书」看真实照片"
     },
@@ -76,6 +77,7 @@
         "🌧 Surfaces are slippery after rain, and playgrounds close during thunderstorms.",
         "💧 Bring water and sunscreen. Many parks have drinking fountains and toilets."
       ],
+      art: "Illustration, not a photo", artCredit: "original AI-generated illustration made for this site",
       noPhoto: "No free-licence photo yet",
       noPhotoHint: "Tap Xiaohongshu below for real photos"
     }
@@ -143,6 +145,7 @@
       return `<button type="button" class="card" data-id="${s.id}" aria-label="${esc(s.name[L])}">
         <div class="ph">
           ${p ? `<img src="${p.path}" alt="${esc(s.name[L])}" loading="lazy" decoding="async">`
+              : s.art ? `<img src="${s.art}" alt="${esc(s.name[L])}" loading="lazy" decoding="async"><span class="art-tag">${t().art}</span>`
               : `<div class="nophoto"><b>${s.cat === "playground" ? "🛝" : "📷"}</b><small>${t().noPhoto}</small></div>`}
           <span class="badge ${s.free}">${t().free[s.free]}</span>
           ${hasVoice(s.id) ? `<span class="ear" title="${t().hasVoice}" aria-label="${t().hasVoice}">🔊</span>` : ""}
@@ -220,6 +223,7 @@
       <button type="button" class="close" data-close aria-label="Close">×</button>
       ${p ? `<img class="hero-img" src="${p.path}" alt="${esc(s.name[L])}">
         <div class="credit">${t().photo}: <a href="${p.page}" target="_blank" rel="noopener">${esc(p.author)}</a>, ${esc(p.license)}</div>`
+        : s.art ? `<img class="hero-img" src="${s.art}" alt="${esc(s.name[L])}"><div class="credit">🎨 ${t().art} · ${t().noPhotoHint}</div>`
         : `<div class="nophoto big"><b>${s.cat === "playground" ? "🛝" : "📷"}</b><small>${t().noPhoto} · ${t().noPhotoHint}</small></div>`}
       <div class="inner">
         <h2 id="sheetTitle">${esc(s.name[L])}</h2><div class="en">${esc(other)}</div>
@@ -257,8 +261,9 @@
   }
 
   function renderCredits() {
-    $("#creditsList").innerHTML = SPOTS.filter((s) => PHOTOS[s.id]).map((s) => {
+    $("#creditsList").innerHTML = SPOTS.filter((s) => PHOTOS[s.id] || s.art).map((s) => {
       const p = PHOTOS[s.id];
+      if (!p) return `<li><b>${esc(s.name[state.lang])}</b>: ${t().artCredit}</li>`;
       const lic = p.licenseUrl ? `<a href="${p.licenseUrl}" target="_blank" rel="noopener">${esc(p.license)}</a>` : esc(p.license);
       return `<li><b>${esc(s.name[state.lang])}</b>: <a href="${p.page}" target="_blank" rel="noopener">${esc(p.file.replace(/^File:/, ""))}</a>, ${t().by} ${esc(p.author)}, ${lic}</li>`;
     }).join("");

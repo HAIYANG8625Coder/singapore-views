@@ -197,6 +197,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 18px 16px; }
 .hike-guide.play { background: var(--gold); color: var(--ink); border-color: var(--gold-dark); box-shadow: 0 6px 0 var(--gold-dark); }
 .hike-guide.play::before { background-image: var(--g-laughing); }
 .hike-guide.play a { color: var(--red-dark); }
+.art-tag { position: absolute; left: 10px; bottom: 10px; background: rgba(255,248,236,.94); color: var(--ink); border-radius: 999px; padding: 3px 11px; font-size: 12px; font-weight: 800; }
 .nophoto { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   background: linear-gradient(135deg, #fff1dc, #ffd9a6); color: var(--red-dark); text-align: center; padding: 12px; }
 .nophoto b { font-size: 64px; line-height: 1; }

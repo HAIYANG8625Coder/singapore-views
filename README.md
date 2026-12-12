@@ -58,6 +58,10 @@ Then open http://127.0.0.1:8642. Add `#<spot-id>` to the URL (for example `#sent
 
 The icon is Windy, the site's original red cub lion (not the Merlion, Singapore's coat of arms or the Lion Head symbol). `design/lion/make-icons.py` (needs Pillow, run from the repo root) makes every size from `design/lion/lion-expressions.png`: `favicon-32.png`, `favicon-96.png` (also the header logo), `apple-touch-icon.png`, `icon-192.png` and `icon-512.png`. When the art changes, raise the `?v=` number in the HTML and manifest so browsers fetch the new one. The earlier "double lions" mark is kept in `design/icon-double-lions.svg`.
 
+## Illustrations
+
+A spot with no free-licence photo can use an original drawing: add `art: "images/<id>-art.jpg"` to it in `data/spots.js`. The card and details page label it "Illustration, not a photo". A real photo in `data/photos.js` takes over when there is one. Jacob Ballas Children's Garden uses this.
+
 ## Add or change a spot
 
 1. Add an entry to `data/spots.js` (copy an existing one, use a new `id`).

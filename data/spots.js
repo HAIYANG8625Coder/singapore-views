@@ -357,7 +357,7 @@ window.SPOTS = [
     }
   },
   {
-    id: "jacob-ballas", wiki: "none", cat: "playground", area: "Botanic Gardens",
+    id: "jacob-ballas", art: "images/jacob-ballas-art.jpg", wiki: "none", cat: "playground", area: "Botanic Gardens",
     lat: 1.3207, lng: 103.8176, free: "yes", hours: 3,
     name: { zh: "雅格巴拉斯儿童花园", en: "Jacob Ballas Children's Garden" },
     intro: {
