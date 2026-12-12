@@ -131,6 +131,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: 999px; padding: 5px 15px; min-height: 38px; font-size: 14px;
   box-shadow: 0 3px 0 var(--line); transition: transform .1s, box-shadow .1s;
 }
+.chip { text-decoration: none; }
 .chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
 .chip.on { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 0 3px 0 var(--red-dark); }
 .views { display: flex; border: 2.5px solid var(--line); border-radius: 999px; overflow: hidden; flex: none; background: var(--card); margin-bottom: 4px; }

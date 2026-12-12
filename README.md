@@ -44,6 +44,16 @@ python3 -m http.server 8642
 
 Then open http://127.0.0.1:8642. Add `#<spot-id>` to the URL (for example `#sentosa`) to open one spot directly, which is handy for sharing.
 
+## Links you can share
+
+Every category has its own address, and the link changes when you tap a category:
+
+`/` (all) · `/landmarks/` · `/nature/` · `/culture/` · `/hiking/` · `/family/` · `/playgrounds/`
+
+Add a spot to open it directly: `/playgrounds/#heights-park`. Old links such as `/#sentosa` still work.
+
+The address comes from `path` in `CATEGORIES` (`data/spots.js`). The category folders are copies of `index.html` with their own title and link preview, so **edit only `index.html`, then run `python3 scripts/make_pages.py`**. Run it too after adding a spot or a category. Preview pictures are in `img/share/` (1200×630, `<path>.jpg`, or `home.jpg` when there is none).
+
 ## Where the content comes from
 
 | What | Source |
@@ -66,6 +76,7 @@ The playground spots use original cartoon drawings of our little guide playing t
 
 1. Add an entry to `data/spots.js` (copy an existing one, use a new `id`).
 2. Run `python3 scripts/fetch_photos.py` to download its photo and credit. To choose a different photo, set `photoFile: "File:<name on Commons>"` and run it again.
+3. Run `python3 scripts/make_pages.py` to refresh the category pages.
 
 ## Host it
 

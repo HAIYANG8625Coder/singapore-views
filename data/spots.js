@@ -443,12 +443,13 @@ window.SPOTS = [
   }
 ];
 
+// path = the category's own address (…/singapore-views/playgrounds/). After a change here, run scripts/make_pages.py
 window.CATEGORIES = {
   all:      { zh: "全部", en: "All" },
-  landmark: { zh: "地标", en: "Landmarks" },
-  nature:   { zh: "自然", en: "Nature" },
-  culture:  { zh: "人文街区", en: "Culture" },
-  hiking:   { zh: "徒步", en: "Hiking" },
-  family:   { zh: "亲子乐园", en: "Family" },
-  playground: { zh: "游乐场", en: "Playgrounds" }
+  landmark: { zh: "地标", en: "Landmarks", path: "landmarks" },
+  nature:   { zh: "自然", en: "Nature", path: "nature" },
+  culture:  { zh: "人文街区", en: "Culture", path: "culture" },
+  hiking:   { zh: "徒步", en: "Hiking", path: "hiking" },
+  family:   { zh: "亲子乐园", en: "Family", path: "family" },
+  playground: { zh: "游乐场", en: "Playgrounds", path: "playgrounds" }
 };

@@ -83,9 +83,18 @@
     }
   };
 
+  // Every category has its own address (…/playgrounds/), made by scripts/make_pages.py.
+  // ROOT is the site's top folder; <base> is fixed to it, so it stays the same on every page.
+  const ROOT = document.baseURI;
+  const pathOf = (cat) => ROOT + (CATS[cat]?.path ? CATS[cat].path + "/" : "");
+  const catFromUrl = () => {
+    const slug = (location.origin + location.pathname).slice(ROOT.length).split("/")[0];
+    return Object.keys(CATS).find((k) => CATS[k].path && CATS[k].path === slug) || "all";
+  };
+
   const state = {
     lang: localStorage.getItem("sgv-lang") || (navigator.language.startsWith("zh") ? "zh" : "en"),
-    cat: "all",
+    cat: catFromUrl(),
     view: "list"
   };
 
@@ -113,11 +122,12 @@
 
   function renderStatic() {
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
-    document.title = state.lang === "zh" ? "新加坡看点 · Singapore Views" : "Singapore Views";
+    const site = state.lang === "zh" ? "新加坡看点 · Singapore Views" : "Singapore Views";
+    document.title = state.cat === "all" ? site : `${CATS[state.cat][state.lang]} · ${site}`;
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t()[el.dataset.i18n]; });
     $("#langBtn").textContent = state.lang === "zh" ? "EN" : "中文";
     $("#chips").innerHTML = Object.entries(CATS).map(([k, v]) =>
-      `<button type="button" role="tab" class="chip${k === state.cat ? " on" : ""}" data-cat="${k}" aria-selected="${k === state.cat}">${esc(v[state.lang])}</button>`
+      `<a class="chip${k === state.cat ? " on" : ""}" href="${pathOf(k)}" data-cat="${k}"${k === state.cat ? ' aria-current="page"' : ""}>${esc(v[state.lang])}</a>`
     ).join("");
     // Keep the selected chip visible on narrow screens, where the row scrolls sideways
     const chips = $("#chips"), on = chips.querySelector(".on");
@@ -252,7 +262,7 @@
     const dlg = $("#sheet");
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
-    if (push) history.pushState({ spot: id }, "", `#${id}`);
+    if (push) history.pushState({ spot: id }, "", `${location.pathname}#${id}`);
   }
 
   function closeSheet() {
@@ -282,7 +292,14 @@
     const card = e.target.closest("[data-id]");
     if (card) return openSpot(card.dataset.id);
     const chip = e.target.closest("[data-cat]");
-    if (chip) { state.cat = chip.dataset.cat; return renderAll(); }
+    if (chip) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // let the browser open a new tab
+      e.preventDefault();
+      if (chip.dataset.cat === state.cat) return;
+      state.cat = chip.dataset.cat;
+      history.pushState(null, "", pathOf(state.cat));
+      return renderAll();
+    }
     const view = e.target.closest("[data-view]");
     if (view) return setView(view.dataset.view);
     if (e.target.closest("[data-close]")) return e.target.closest("dialog").close();
@@ -305,10 +322,13 @@
     if (location.hash) history.pushState(null, "", location.pathname + location.search);
   });
   window.addEventListener("popstate", () => {
-    const id = location.hash.slice(1);
+    const id = location.hash.slice(1), cat = catFromUrl();
+    if (cat !== state.cat) { state.cat = cat; renderAll(); }
     id ? openSpot(id, false) : closeSheet();
   });
 
   renderAll();
   if (location.hash) openSpot(location.hash.slice(1), false);
+  // A shared category link starts at its places, not at the big picture on top
+  else if (state.cat !== "all" && !window.scrollY) $("#bar").scrollIntoView();
 })();

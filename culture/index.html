@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- Made by scripts/make_pages.py from index.html. Edit index.html, not this file. -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <script>document.querySelector("base").href = document.baseURI; // keep asset links right when the address changes</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8392f">
+  <meta name="format-detection" content="telephone=no">
+  <title>人文街区 Culture · 新加坡看点</title>
+  <meta name="description" content="新加坡人文街区：7 个值得去的地方，有照片、介绍、小贴士和导航。Culture in Singapore: 7 places with photos, tips and directions.">
+  <!-- share:start (scripts/make_pages.py writes this part) -->
+  <link rel="canonical" href="https://haiyang8625coder.github.io/singapore-views/culture/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="新加坡看点 · Singapore Views">
+  <meta property="og:title" content="人文街区 Culture · 新加坡看点">
+  <meta property="og:description" content="新加坡人文街区：7 个值得去的地方，有照片、介绍、小贴士和导航。Culture in Singapore: 7 places with photos, tips and directions.">
+  <meta property="og:url" content="https://haiyang8625coder.github.io/singapore-views/culture/">
+  <meta property="og:image" content="https://haiyang8625coder.github.io/singapore-views/img/share/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- share:end -->
+  <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon-96.png?v=2" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="preload" as="image" href="story/img/scenes/merlion.webp">
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <span class="brand"><img src="favicon-96.png?v=2" alt="" width="30" height="30"><span>SG<span class="dot">·</span>Views</span></span>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">EN</button>
+    </div>
+    <div class="hero-main">
+      <h1 data-i18n="title">新加坡看点</h1>
+      <p class="sub" data-i18n="subtitle">32 个值得去的地方，照片、介绍、地图和导航都在这里。</p>
+      <a class="story-cta" href="story/">
+        <img data-guide="face-happy" src="story/img/boy/face-happy.webp" alt="" width="284" height="284">
+        <span><b data-i18n="storyCta">跟小导游听新加坡的故事</b><small data-i18n="storySub">动画故事 · 7 章 · 小测验</small></span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <img class="windy" data-guide="wave" src="story/img/boy/wave.webp" alt="" width="313" height="668">
+    <p class="bubble" data-i18n="heroBubble" aria-hidden="true">你好！我是小导游，今天去哪儿玩？</p>
+  </header>
+
+  <nav class="bar" id="bar" aria-label="Categories">
+    <div class="chips" id="chips"></div>
+    <div class="views" role="group">
+      <button type="button" class="view on" data-view="list" data-i18n="list">列表</button>
+      <button type="button" class="view" data-view="map" data-i18n="map">地图</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="listView" class="grid" aria-live="polite"></section>
+    <section id="mapView" class="mapwrap" hidden><div id="map"></div></section>
+  </main>
+
+  <section class="guide-card">
+    <img src="img/guide/high-five.webp" alt="" width="720" height="720" loading="lazy">
+    <div>
+      <h2 data-i18n="guideTitle">小导游和好朋友小小</h2>
+      <p data-i18n="guideText">每个地方都有小导游的介绍。点开一张卡片，按“听小导游讲”就能听到。</p>
+      <small data-i18n="guideNote">声音由 AI 根据一位小朋友的录音生成，已得到家长同意。</small>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p data-i18n="footNote">介绍和小贴士为本站原创；营业时间和票价以官方为准。</p>
+    <button type="button" class="link" id="creditsBtn" data-i18n="credits">图片来源与授权</button>
+  </footer>
+
+  <dialog id="sheet" class="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-body" id="sheetBody"></div>
+  </dialog>
+
+  <dialog id="creditsDlg" class="sheet">
+    <div class="sheet-body">
+      <button type="button" class="close" data-close aria-label="Close">×</button>
+      <h2 data-i18n="credits">图片来源与授权</h2>
+      <p class="muted" data-i18n="creditsNote">照片来自 Wikimedia Commons 和 Openverse（Flickr），按各自的自由授权使用，并注明作者。</p>
+      <ul class="credits" id="creditsList"></ul>
+    </div>
+  </dialog>
+
+  <script src="data/guide.js"></script>
+  <script src="data/spots.js?v=3"></script>
+  <script src="data/photos.js"></script>
+  <script src="data/voice.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="js/app.js?v=3" defer></script>
+</body>
+</html>
