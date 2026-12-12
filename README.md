@@ -56,7 +56,7 @@ Then open http://127.0.0.1:8642. Add `#<spot-id>` to the URL (for example `#sent
 
 ## Icon
 
-`icon.svg` is an original "double lions" mark drawn for this site (two stylised lion heads on Singapore red). It is not Singapore's coat of arms or the Lion Head symbol, whose use is restricted. The PNG sizes (`favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) are rendered from it.
+The icon is Windy, the site's original red cub lion (not the Merlion, Singapore's coat of arms or the Lion Head symbol). `design/lion/make-icons.py` (needs Pillow, run from the repo root) makes every size from `design/lion/lion-expressions.png`: `favicon-32.png`, `favicon-96.png` (also the header logo), `apple-touch-icon.png`, `icon-192.png` and `icon-512.png`. When the art changes, raise the `?v=` number in the HTML and manifest so browsers fetch the new one. The earlier "double lions" mark is kept in `design/icon-double-lions.svg`.
 
 ## Add or change a spot
 
