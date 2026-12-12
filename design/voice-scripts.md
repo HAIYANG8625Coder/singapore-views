@@ -1,6 +1,6 @@
 # Kid voice scripts: 32 places
 
-Voice: HeyGen clone **windy-son-voice** (from a 13.5 s demo). Each line is about 15–20 s. ✅ = audio already made.
+Voice: HeyGen clone **windy-son-voice-v2** (from a 42 s video). Each line is about 15–20 s. ✅ = audio already made.
 
 ## Places
 

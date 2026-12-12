@@ -8,6 +8,8 @@
     zh: {
       heroBubble: "你好！我是小小，今天去哪儿玩？",
       listen: "听小导游讲", listenSub: "小朋友的声音", stop: "停一下", hasVoice: "有声音",
+      guideTitle: "小小的好朋友：小导游", guideText: "每个地方都有小导游的介绍。点开一张卡片，按“听小导游讲”就能听到。",
+      guideNote: "声音由 AI 根据一位小朋友的录音生成，已得到家长同意。",
       storyCta: "跟小狮子小小听新加坡的故事", storySub: "动画故事 · 7 章 · 小测验",
       title: "新加坡看点", subtitle: `${N} 个值得去的地方，照片、介绍、地图和导航都在这里。`,
       list: "列表", map: "地图", credits: "图片来源与授权",
@@ -43,6 +45,8 @@
     en: {
       heroBubble: "Hi! I'm Windy. Where shall we go today?",
       listen: "Listen to our little guide", listenSub: "A kid's voice", stop: "Stop", hasVoice: "Has audio",
+      guideTitle: "Meet Windy's friend, our little guide", guideText: "Our little guide introduces every place. Open a card and press “Listen to our little guide”.",
+      guideNote: "The voice is AI-generated from a child's recording, with a parent's permission.",
       storyCta: "The story of Singapore with Windy", storySub: "Anime story · 7 chapters · quizzes",
       title: "Singapore Views", subtitle: `${N} places worth your time, with photos, tips, maps and directions.`,
       list: "List", map: "Map", credits: "Photo credits",
@@ -213,7 +217,7 @@
       <div class="inner">
         <h2 id="sheetTitle">${esc(s.name[L])}</h2><div class="en">${esc(other)}</div>
         ${hasVoice(s.id) ? `<button type="button" class="listen" data-listen="${s.id}" aria-pressed="false">
-          <img src="story/img/windy/face-laughing.webp" alt="">
+          <img src="img/guide/face.webp" alt="" width="288" height="288">
           <span><b>${t().listen}</b><small>${t().listenSub}</small></span>
           <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </button>

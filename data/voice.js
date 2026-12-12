@@ -132,6 +132,6 @@ window.VOICE = {
   }
 };
 
-// Spots whose audio files exist, per language: all 32 in both (made 2026-12-11).
+// Spots whose audio files exist, per language: all 32 in both (voice v2, made 2026-12-12).
 // To drop one, list the ids instead, e.g. { zh: ["merlion-park"], en: [...] }.
 window.VOICE_READY = { zh: Object.keys(VOICE), en: Object.keys(VOICE) };

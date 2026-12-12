@@ -259,7 +259,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 18px 16px; }
   padding: 6px 14px 6px 6px; box-shadow: 0 5px 0 var(--gold-dark); transition: transform .1s, box-shadow .1s;
 }
 .listen:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--gold-dark); }
-.listen img { width: 48px; height: 48px; border-radius: 50%; background: var(--cream); padding: 2px; flex: none; }
+.listen img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid #fff; flex: none; }
 .listen b { display: block; font-size: 16px; font-weight: 900; line-height: 1.25; }
 .listen small { font-size: 12px; font-weight: 700; color: #6b4a12; }
 .listen::after { content: "▶"; margin-left: auto; font-size: 18px; color: var(--red-dark); }
@@ -278,6 +278,18 @@ main { max-width: 1180px; margin: 0 auto; padding: 18px 16px; }
 }
 
 /* ---------- Footer ---------- */
+.guide-card {
+  display: flex; align-items: center; gap: 22px; max-width: 760px; margin: 30px auto 0; padding: 14px 24px 14px 14px;
+  background: var(--card); border: 3px solid var(--gold); border-radius: 26px; box-shadow: 0 6px 0 var(--gold-dark);
+}
+.guide-card img { width: 220px; height: auto; border-radius: 18px; flex: none; }
+.guide-card h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; color: var(--red-dark); }
+.guide-card p { margin: 0 0 8px; font-size: 16px; line-height: 1.55; }
+.guide-card small { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+@media (max-width: 620px) {
+  .guide-card { flex-direction: column; text-align: center; margin: 24px 16px 0; padding: 14px 16px 18px; gap: 10px; }
+}
+
 .foot {
   text-align: center; color: var(--muted); font-size: 13px; font-weight: 600;
   padding: 28px 16px calc(34px + env(safe-area-inset-bottom));

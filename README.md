@@ -12,9 +12,10 @@ Every spot has a 10–17 second spoken intro in 中文 and English, told by a yo
 |---|---|
 | Scripts (both languages) | `data/voice.js`; readable copy in `design/voice-scripts.md` |
 | Audio | `audio/zh/<id>.mp3`, `audio/en/<id>.mp3` (64 clips, about 14 MB) |
+| Little-guide pictures | `img/guide/face.webp` (Listen button), `img/guide/high-five.webp` (card above the footer) |
 | Which spots have audio | `VOICE_READY` at the end of `data/voice.js` |
 
-The voice is a HeyGen instant clone made from a short recording, with the parent's permission. The raw recording stays out of the repo (`design/voice-tests/` is git-ignored). To change a line: edit `data/voice.js`, make a new clip with the same voice, and replace the mp3.
+The voice is a HeyGen instant clone (second version, 2026-12-12) made from a short recording, with the parent's permission. The raw recording stays out of the repo (`design/voice-tests/` and `design/little-guide/` are git-ignored). To change a line: edit `data/voice.js`, make a new clip with the same voice, and replace the mp3.
 
 ## Lion City Story · 狮城的故事 (`story/`)
 
