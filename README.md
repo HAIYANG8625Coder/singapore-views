@@ -60,7 +60,7 @@ The icon is Windy, the site's original red cub lion (not the Merlion, Singapore'
 
 ## Illustrations
 
-A spot with no free-licence photo can use an original drawing: add `art: "images/<id>-art.jpg"` after its `wiki` line in `data/spots.js`. The card and details page label it "Illustration, not a photo". A real photo in `data/photos.js` takes over when there is one. Jacob Ballas Children's Garden uses this.
+The playground spots use original cartoon drawings of our little guide playing there. Set `art: "images/<id>-art.jpg"` in `data/spots.js`, between the `wiki` line and any `photoFile` line. The card and the top of the details page show the drawing, labelled "Illustration, not a photo"; the real photo, when there is one, stays on the details page with its credit. Never draw from a photo without a free licence. If a drawing is adapted from a free-licence photo, add `artFromPhoto: true` so the page says so (the Dragon Playground uses its CC BY photo).
 
 ## Add or change a spot
 

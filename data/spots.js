@@ -372,6 +372,7 @@ window.SPOTS = [
   },
   {
     id: "gbtb-children", wiki: "none", cat: "playground", area: "Marina Bay",
+    art: "images/gbtb-children-art.jpg",
     lat: 1.2843, lng: 103.8680, free: "yes", hours: 2,
     name: { zh: "滨海湾花园儿童乐园", en: "Children's Garden at Gardens by the Bay" },
     intro: {
@@ -385,6 +386,7 @@ window.SPOTS = [
   },
   {
     id: "admiralty-park", wiki: "none", cat: "playground", area: "Woodlands",
+    art: "images/admiralty-park-art.jpg",
     lat: 1.4464, lng: 103.7807, free: "yes", hours: 3,
     name: { zh: "海军部公园", en: "Admiralty Park" },
     intro: {
@@ -398,6 +400,7 @@ window.SPOTS = [
   },
   {
     id: "west-coast-park", wiki: "West_Coast_Park", cat: "playground", area: "West Coast",
+    art: "images/west-coast-park-art.jpg",
     photoFile: "File:Aerial panorama of West Coast Park, shot 2016.jpg",
     lat: 1.2910, lng: 103.7670, free: "yes", hours: 3,
     name: { zh: "西海岸公园", en: "West Coast Park" },
@@ -412,6 +415,7 @@ window.SPOTS = [
   },
   {
     id: "east-coast-park", wiki: "East_Coast_Park", cat: "playground", area: "East Coast",
+    art: "images/east-coast-park-art.jpg",
     lat: 1.3040, lng: 103.9264, free: "yes", hours: 4,
     name: { zh: "东海岸公园", en: "East Coast Park" },
     intro: {
@@ -425,6 +429,7 @@ window.SPOTS = [
   },
   {
     id: "dragon-playground", wiki: "Toa_Payoh_Dragon_Playground", cat: "playground", area: "Toa Payoh",
+    art: "images/dragon-playground-art.jpg", artFromPhoto: true,
     lat: 1.3319, lng: 103.8521, free: "yes", hours: 1,
     name: { zh: "大巴窑龙形游乐场", en: "Toa Payoh Dragon Playground" },
     intro: {
