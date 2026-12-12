@@ -186,7 +186,11 @@ img { display: block; max-width: 100%; }
 .bigstamp span { position: absolute; right: -8px; bottom: -6px; background: var(--red); color: #fff; font-weight: 900; border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center; }
 .chap .stamp .mini { width: 40px; height: 40px; object-fit: contain; transform: rotate(-8deg); }
 .chap.culture .num { background: var(--gold); color: var(--ink); }
+.voice-note { text-align: center; font-size: 12px; opacity: .8; margin: 16px auto 0; max-width: 34em; }
+.hear { margin-left: auto; align-self: center; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid #c27d0e; background: #f6a623; font-size: 19px; line-height: 1; cursor: pointer; }
+.hear.on { background: #e8392f; border-color: #b8231c; }
 .facts { display: grid; gap: 10px; text-align: left; margin-top: 10px; }
 .fact { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 2.5px solid #e8d6bb; border-radius: 16px; padding: 10px 12px; }
 .fact .ico { font-size: 28px; line-height: 1; }
 .fact p { margin: 2px 0 0; font-size: 15px; line-height: 1.5; }
+#soundBtn { background: #ffe9c7; border-color: #fff; padding: 4px 10px; }

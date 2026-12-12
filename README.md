@@ -26,11 +26,14 @@ An anime story of Singapore told by **Windy** (小小 in Chinese), an original r
 | What | Where |
 |---|---|
 | Dialogue, quizzes and sources (中文 + English) | `story/data/story.js`, from the approved script in `design/script.md` |
+| Windy's voice | `story/audio/<lang>/<chapter>-<line>.mp3`, lines count from 1 (106 clips, same HeyGen clone as the guide). It skips bracketed words, so change the clip when you change a line |
 | Scenes | `story/img/scenes/*.webp`: AI-generated (HeyGen, gpt-image-2.6) for this site |
 | Windy cut-outs | `story/img/windy/*.webp`, cut from the character sheets in `design/lion/` |
 | Character rules | `design/lion/README.md`: keep him original (not the Merlion, the Lion Head symbol or Singa the Courtesy Lion) |
 
-Progress (language, stamps) is saved in the browser's `localStorage`. History facts are checked against the sources listed with each chapter.
+With sound on (🔊 in the header), Windy reads each line and moves to the next one by himself; the last line waits for a tap before the quiz.
+
+Progress (language, sound, stamps) is saved in the browser's `localStorage`. History facts are checked against the sources listed with each chapter.
 
 ## Run it locally
 

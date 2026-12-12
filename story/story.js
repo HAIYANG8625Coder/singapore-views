@@ -11,7 +11,9 @@
       next: "Next", finish: "See my stamp", stampTitle: (s, n) => `You got ${s} of ${n}!`,
       stampNote: "Chapter stamp collected!", visit: "Visit the real place", openGuide: "Photos, map and tips",
       again: "Play again", chapters: "All chapters", sources: "Where these facts come from", startQuiz: "Start the quiz",
-      culture: "Culture corner", cultureSub: "Languages, Singlish, festivals and more", back: "Back"
+      culture: "Culture corner", cultureSub: "Languages, Singlish, festivals and more", back: "Back",
+      soundOn: "Sound is on. Turn it off", soundOff: "Sound is off. Turn it on", hear: "Listen",
+      voiceNote: "Windy's voice is AI-generated from a child's recording, with a parent's permission."
     },
     zh: {
       guide: "看点", windy: "小小", menuTitle: "狮城的故事", menuSub: "选一章，小小讲故事给你听。",
@@ -20,11 +22,15 @@
       next: "下一题", finish: "领取印章", stampTitle: (s, n) => `答对 ${s} / ${n} 题！`,
       stampNote: "获得本章印章！", visit: "去看看真实的地方", openGuide: "照片、地图和小贴士",
       again: "再玩一次", chapters: "全部章节", sources: "这些知识的出处", startQuiz: "开始小测验",
-      culture: "文化小角落", cultureSub: "语言、新式英语、节日……", back: "返回"
+      culture: "文化小角落", cultureSub: "语言、新式英语、节日……", back: "返回",
+      soundOn: "声音已开，点击关闭", soundOff: "声音已关，点击打开", hear: "听一听",
+      voiceNote: "小小的声音由 AI 根据一位小朋友的录音生成，已得到家长同意。"
     }
   };
 
   const store = {
+    get sound() { return localStorage.getItem("sgv-sound") !== "0"; },
+    set sound(v) { localStorage.setItem("sgv-sound", v ? "1" : "0"); },
     get lang() { return localStorage.getItem("sgv-lang"); },
     set lang(v) { localStorage.setItem("sgv-lang", v); },
     get stamps() { try { return JSON.parse(localStorage.getItem("sgv-stamps") || "{}"); } catch { return {}; } },
@@ -35,6 +41,27 @@
 
   const state = { lang: store.lang || (navigator.language.startsWith("zh") ? "zh" : "en"), screen: null, run: null };
   const t = () => T[state.lang];
+
+  // ---------- Windy's voice: audio/<lang>/<chapter>-<line>.mp3, lines count from 1 ----------
+  const voice = new Audio(); // one element for every clip, so phones keep allowing playback after the first tap
+  let onSpoken = null, nextTimer = null, resume = false;
+  const clip = (key) => `audio/${state.lang}/${key}.mp3`;
+  function hush() { onSpoken = null; resume = false; clearTimeout(nextTimer); voice.pause(); document.querySelectorAll(".hear.on").forEach((b) => b.classList.remove("on")); }
+  function speak(key, done) {
+    hush();
+    onSpoken = done || null;
+    voice.src = clip(key);
+    voice.play().catch(() => {}); // blocked before the first tap, or a missing clip: the text still works
+  }
+  voice.addEventListener("ended", () => { const f = onSpoken; onSpoken = null; if (f) f(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { resume = !voice.paused; voice.pause(); }
+    else if (resume) { resume = false; voice.play().catch(() => {}); }
+  });
+  function paintSound() {
+    const b = $("#soundBtn"), label = store.sound ? t().soundOn : t().soundOff;
+    b.textContent = store.sound ? "🔊" : "🔇"; b.setAttribute("aria-label", label); b.title = label;
+  }
 
   // ---------- background scenes ----------
   let bgName = null;
@@ -57,6 +84,7 @@
 
   // ---------- screens ----------
   function show(id, { dim = false, title = "" } = {}) {
+    hush();
     ["gate", "menu", "play", "quiz"].forEach((s) => ($("#" + s).hidden = s !== id));
     state.screen = id;
     state.redraw = null;
@@ -71,6 +99,7 @@
     document.querySelectorAll("[data-t]").forEach((n) => (n.textContent = t()[n.dataset.t]));
     $("#who").textContent = t().windy;
     $("#skipBtn").textContent = t().skip;
+    paintSound();
   }
 
   // ---------- typewriter (keeps **bold** and *italic*) ----------
@@ -107,8 +136,8 @@
   }
 
   // ---------- story player ----------
-  function play(lines, { title, onEnd }) {
-    state.run = { lines, i: 0, onEnd, title, finishTyping: null };
+  function play(lines, { key, title, onEnd }) {
+    state.run = { key, lines, i: 0, onEnd, title, finishTyping: null };
     show("play", { title });
     $("#dots").innerHTML = lines.map(() => "<i></i>").join("");
     renderLine();
@@ -123,6 +152,17 @@
     [...$("#dots").children].forEach((d, k) => { d.className = k === r.i ? "on" : k < r.i ? "done" : ""; });
     $("#backBtn").disabled = r.i === 0;
     r.finishTyping = type(line[state.lang], () => (r.finishTyping = null));
+    sayLine();
+  }
+  // Read the line aloud, then move on by itself. The last line waits for a tap before the quiz.
+  function sayLine() {
+    const r = state.run, i = r.i;
+    if (!store.sound) return hush();
+    speak(`${r.key}-${i + 1}`, () => {
+      if (i >= r.lines.length - 1) return;
+      nextTimer = setTimeout(() => { if (state.run === r && r.i === i) { if (r.finishTyping) r.finishTyping(); advance(); } }, 900);
+    });
+    if (i < r.lines.length - 1) fetch(clip(`${r.key}-${i + 2}`)).catch(() => {}); // warm the cache for the next line
   }
   function advance() {
     const r = state.run;
@@ -158,7 +198,7 @@
     if (!c || !c.lines) return;
     history.replaceState(null, "", "#" + id);
     preload(c.lines.map((l) => l.bg));
-    play(c.lines, { title: `${c.n} · ${c.title[state.lang]}`, onEnd: () => quiz(c) });
+    play(c.lines, { key: c.id, title: `${c.n} · ${c.title[state.lang]}`, onEnd: () => quiz(c) });
   }
 
   // ---------- quiz ----------
@@ -221,9 +261,14 @@
     $("#quizCard").innerHTML = `
       <img class="face" src="img/windy/face-laughing.webp" alt="">
       <h2>${esc(C.title[L])}</h2>
-      <div class="facts">${C.cards.map((k) => `<div class="fact"><span class="ico" aria-hidden="true">${k.icon}</span><div><b>${esc(k.t[L])}</b><p>${esc(k[L])}</p></div></div>`).join("")}</div>
+      <div class="facts">${C.cards.map((k, n) => `<div class="fact"><span class="ico" aria-hidden="true">${k.icon}</span><div><b>${esc(k.t[L])}</b><p>${esc(k[L])}</p></div><button type="button" class="hear" data-hear="culture-${n + 1}" aria-label="${t().hear}: ${esc(k.t[L])}">🔊</button></div>`).join("")}</div>
       <div class="actions"><button type="button" class="big" id="toMenu">${t().chapters}</button></div>`;
     $("#toMenu").addEventListener("click", menu);
+    $("#quizCard").querySelectorAll(".hear").forEach((b) => b.addEventListener("click", () => {
+      if (b.classList.contains("on")) return hush();
+      speak(b.dataset.hear, hush);
+      b.classList.add("on");
+    }));
   }
 
   // ---------- opening ----------
@@ -232,7 +277,7 @@
     show("gate");
   }
   function intro() {
-    play(STORY.opening.lines, { title: "", onEnd: () => { store.seenIntro = true; menu(); } });
+    play(STORY.opening.lines, { key: "opening", title: "", onEnd: () => { store.seenIntro = true; menu(); } });
   }
 
   // ---------- events ----------
@@ -248,6 +293,10 @@
     if (state.screen === "menu") menu();
     else if (state.screen === "quiz" && state.redraw) state.redraw();
     else if (state.screen === "play" && state.run) { const r = state.run; if (r.title) $("#topTitle").textContent = r.title; renderLine(); }
+  });
+  $("#soundBtn").addEventListener("click", () => {
+    store.sound = !store.sound; paintSound();
+    if (!store.sound) hush(); else if (state.screen === "play" && state.run) sayLine();
   });
   $("#box").addEventListener("click", advance);
   $("#box").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); advance(); } });
